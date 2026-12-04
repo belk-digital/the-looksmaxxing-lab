@@ -20,6 +20,8 @@ import * as migration_20261020_000000_add_subscriptions from './20261020_000000_
 import * as migration_20261021_000000_add_subscription_coupons from './20261021_000000_add_subscription_coupons';
 import * as migration_20261120_000000_add_member_discount_to_orders from './20261120_000000_add_member_discount_to_orders';
 import * as migration_20261123_120000_add_order_shipstation_fields from './20261123_120000_add_order_shipstation_fields';
+import * as migration_20261205_000000_add_product_members_only from './20261205_000000_add_product_members_only';
+import * as migration_20261205_120000_add_order_tracking_email_fields from './20261205_120000_add_order_tracking_email_fields';
 
 export const migrations = [
   {
@@ -131,5 +133,15 @@ export const migrations = [
     up: migration_20261123_120000_add_order_shipstation_fields.up,
     down: migration_20261123_120000_add_order_shipstation_fields.down,
     name: '20261123_120000_add_order_shipstation_fields',
+  },
+  {
+    up: migration_20261205_000000_add_product_members_only.up,
+    down: migration_20261205_000000_add_product_members_only.down,
+    name: '20261205_000000_add_product_members_only',
+  },
+  {
+    up: migration_20261205_120000_add_order_tracking_email_fields.up,
+    down: migration_20261205_120000_add_order_tracking_email_fields.down,
+    name: '20261205_120000_add_order_tracking_email_fields',
   },
 ];

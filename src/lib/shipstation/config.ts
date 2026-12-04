@@ -11,8 +11,8 @@ export const SHIPSTATION_CONFIG = {
   fromAddress: "",
   adminPath: "/admin",
   siteUrl: process.env.NEXT_PUBLIC_SERVER_URL || "https://longeviaresearch.com",
-  // When ShipStation reports a label, also queue the site's own "your order has shipped" email (needs the site's
-  // sendTrackingEmail order hook). Off for sites that do not have that email.
+  // Leave off on this site. The "your order has shipped" email is sent by the order itself whenever its tracking link
+  // changes (src/lib/orders/trackingEmail.ts), which already covers links filled in by ShipStation.
   emailCustomerOnShipment: false,
   // Package weight ESTIMATE in ounces (drives ShipStation rate shopping and automation rules; staff weigh the real parcel).
   weights: { packagingOz: 3, vialOz: 1, kitOz: 6, minPackageOz: 4 },

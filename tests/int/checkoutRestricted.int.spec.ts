@@ -51,6 +51,7 @@ vi.mock('@/lib/subscriptions/service', () => ({ createSubscriptionForCheckout: a
 
 import { createPaymentIntent, createPayloadOrder } from '../../src/app/(frontend)/(shop)/checkout/actions'
 import { RESTRICTED_LOGIN_MESSAGE } from '../../src/lib/access/restrictedProducts'
+import { MEMBERS_ONLY_SLUGS } from './fixtures/liveProductSlugs'
 
 const pricingFor = (...slugs: string[]) => ({
   error: undefined,
@@ -58,7 +59,7 @@ const pricingFor = (...slugs: string[]) => ({
   subtotal: 50,
   planMonths: null,
   liveItems: [],
-  productsById: new Map(slugs.map((slug, i) => [String(i + 1), { id: i + 1, slug }])),
+  productsById: new Map(slugs.map((slug, i) => [String(i + 1), { id: i + 1, slug, membersOnly: MEMBERS_ONLY_SLUGS.includes(slug) }])),
 })
 
 const savedFlag = process.env.NEXT_PUBLIC_RESTRICT_SPRAYS
@@ -81,12 +82,19 @@ describe('createPaymentIntent (starting a card payment)', () => {
     expect(h.stripeCreate).not.toHaveBeenCalled()
   })
 
-  it.each(['glp-3rta', 'tirzepatide', 'semaglutide'])('refuses a logged-out visitor with %s (vial) in the basket, and never contacts Stripe', async (slug) => {
+  it.each(['tirzepatide', 'semaglutide'])('refuses a logged-out visitor with %s (vial) in the basket, and never contacts Stripe', async (slug) => {
     h.pricing = pricingFor('bpc-157', slug)
     const res: any = await createPaymentIntent([], 'standard', undefined, false)
     expect(res.error).toBe(RESTRICTED_LOGIN_MESSAGE)
     expect(res.loginRequired).toBe(true)
     expect(h.stripeCreate).not.toHaveBeenCalled()
+  })
+
+  it('lets a logged-out visitor pay for the GLP-3RTA vial, which is public', async () => {
+    h.pricing = pricingFor('bpc-157', 'glp-3rta')
+    const res: any = await createPaymentIntent([], 'standard', undefined, false)
+    expect(res.error).toBeUndefined()
+    expect(res.clientSecret).toBe('secret_test')
   })
 
   it('lets a logged-in customer pay for a gated compound', async () => {
@@ -137,7 +145,7 @@ describe('createPayloadOrder (creating the order)', () => {
     expect(h.payloadCreate).not.toHaveBeenCalled()
   })
 
-  it.each(['glp-3rta', 'tirzepatide', 'semaglutide'])('refuses a logged-out visitor with %s (vial) in the basket, and creates nothing', async (slug) => {
+  it.each(['tirzepatide', 'semaglutide'])('refuses a logged-out visitor with %s (vial) in the basket, and creates nothing', async (slug) => {
     h.pricing = pricingFor('bpc-157', slug)
     const res: any = await place()
     expect(res.error).toBe(RESTRICTED_LOGIN_MESSAGE)

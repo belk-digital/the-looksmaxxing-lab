@@ -1,16 +1,19 @@
 import { withAuth } from "next-auth/middleware"
 import { NextResponse } from "next/server"
-import { gateRestrictedPath } from "@/lib/access/restrictedProducts"
+import { gateRestrictedPath, isRestrictionEnabled, productSlugFromPath } from "@/lib/access/restrictedProducts"
+import { isMembersOnlyAddress } from "@/lib/access/membersOnlyLookup"
 
 export default withAuth(
-  function middleware(req) {
-    // Members-only product pages (nasal sprays, GLP-3RTA, Tirzepatide, Semaglutide) are for logged-in customers only. This runs BEFORE a page is served, so the
-    // cached copy of a spray page can never reach a logged-out visitor: they are sent to the login page and
-    // brought back to the product afterwards.
-    const decision = gateRestrictedPath({
-      pathname: req.nextUrl.pathname,
-      hasToken: Boolean(req.nextauth?.token),
-    })
+  async function middleware(req) {
+    // Members-only product pages (the "Members only" checkbox on the product) are for logged-in customers only. This
+    // runs BEFORE a page is served, so the cached copy of such a page can never reach a logged-out visitor: they are
+    // sent to the login page and brought back to the product afterwards.
+    const pathname = req.nextUrl.pathname
+    const hasToken = Boolean(req.nextauth?.token)
+    // Only a logged-out visitor on a product page needs the lookup.
+    const slug = !hasToken && isRestrictionEnabled() ? productSlugFromPath(pathname) : null
+    const membersOnly = slug ? await isMembersOnlyAddress(slug, req.nextUrl.origin) : false
+    const decision = gateRestrictedPath({ pathname, hasToken, membersOnly })
     if (decision.action === 'redirect') {
       const response = NextResponse.redirect(new URL(decision.to, req.url))
       // The answer depends on who is asking, so it must never be stored and reused for someone else.

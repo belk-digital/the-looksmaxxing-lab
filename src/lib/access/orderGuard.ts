@@ -1,5 +1,5 @@
 /**
- * Members-only products (nasal sprays, GLP-3RTA, Tirzepatide, Semaglutide) can only be ordered by a logged-in customer. SERVER ONLY.
+ * Members-only products (the "Members only" checkbox) can only be ordered by a logged-in customer. SERVER ONLY.
  *
  * The pages hide them from everyone else, but a basket can still hold one (added before logging out, or a saved
  * basket), and an order can be sent straight to the server, so the check is repeated where the order is
@@ -9,10 +9,10 @@
  */
 
 import { isLoggedIn } from './viewer'
-import { isRestrictedSlug, RESTRICTED_LOGIN_MESSAGE } from './restrictedProducts'
+import { isMembersOnly, RESTRICTED_LOGIN_MESSAGE } from './restrictedProducts'
 
 export async function restrictedOrderError(productsById: Map<any, any>): Promise<string | null> {
-  const hasRestricted = [...productsById.values()].some((product) => isRestrictedSlug(product?.slug))
+  const hasRestricted = [...productsById.values()].some((product) => isMembersOnly(product))
   if (!hasRestricted) return null
   return (await isLoggedIn()) ? null : RESTRICTED_LOGIN_MESSAGE
 }

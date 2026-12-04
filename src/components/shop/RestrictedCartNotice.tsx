@@ -1,11 +1,12 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { Lock } from 'lucide-react'
 import { useCartStore } from '@/lib/cart/store'
-import { cartHasRestricted } from '@/lib/access/restrictedProducts'
+import { isRestrictionEnabled } from '@/lib/access/restrictedProducts'
+import { fetchMembersOnlySlugs } from '@/lib/access/membersOnlyLookup'
 import { withNext } from '@/lib/auth/safeRedirect'
 
 /**
@@ -17,7 +18,23 @@ export function RestrictedCartNotice({ returnTo }: { returnTo: '/cart' | '/check
   const { status } = useSession()
   const items = useCartStore((state) => state.items)
 
-  if (status !== 'unauthenticated' || !cartHasRestricted(items)) return null
+  // Which basket products are members-only is asked of the server (the checkbox can change after something was added).
+  const slugs = [...new Set(items.map((item) => item.product?.slug).filter(Boolean) as string[])].sort().join(',')
+  const [locked, setLocked] = useState<{ for: string; any: boolean }>({ for: '', any: false })
+
+  useEffect(() => {
+    if (status !== 'unauthenticated' || !slugs || !isRestrictionEnabled()) return
+    let current = true
+    fetchMembersOnlySlugs(slugs.split(','))
+      .then((found) => current && setLocked({ for: slugs, any: found.length > 0 }))
+      // No notice if the question cannot be answered: the server still refuses the order and says why.
+      .catch(() => current && setLocked({ for: slugs, any: false }))
+    return () => {
+      current = false
+    }
+  }, [status, slugs])
+
+  if (status !== 'unauthenticated' || !slugs || locked.for !== slugs || !locked.any) return null
 
   return (
     <div

@@ -293,7 +293,6 @@ export interface Media {
    */
   alt: string;
   caption?: string | null;
-  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -323,7 +322,6 @@ export interface Media {
 export interface Document {
   id: number;
   title: string;
-  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -373,6 +371,10 @@ export interface Product {
   seoTitle?: string | null;
   seoDescription?: string | null;
   slug?: string | null;
+  /**
+   * Only logged-in customers can see, find and buy this product. New products start unticked. Changes apply within about 30 seconds of saving.
+   */
+  membersOnly?: boolean | null;
   sku?: string | null;
   price: number;
   /**
@@ -728,9 +730,22 @@ export interface Order {
   paymentStatus: 'unpaid' | 'authorized' | 'captured' | 'refunded';
   fulfillmentStatus: 'unfulfilled' | 'partial' | 'fulfilled';
   /**
-   * Provide the tracking link/URL for the customer after shipment.
+   * The full tracking address, starting with https://. Saving a new link emails it to the customer.
    */
   trackingLink?: string | null;
+  /**
+   * Tick before saving to change the tracking link quietly. Clears itself.
+   */
+  skipTrackingEmail?: boolean | null;
+  /**
+   * Tick and save to email the current tracking link again. Clears itself.
+   */
+  resendTrackingEmail?: boolean | null;
+  /**
+   * When the current tracking link was emailed. Empty means it has not been.
+   */
+  trackingEmailedAt?: string | null;
+  trackingEmailedLinks?: string | null;
   refunds?:
     | {
         amount?: number | null;
@@ -1218,7 +1233,6 @@ export interface BlogMedia {
    */
   alt: string;
   caption?: string | null;
-  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1709,7 +1723,6 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1742,7 +1755,6 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
-  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1809,6 +1821,7 @@ export interface ProductsSelect<T extends boolean = true> {
   seoTitle?: T;
   seoDescription?: T;
   slug?: T;
+  membersOnly?: T;
   sku?: T;
   price?: T;
   salePrice?: T;
@@ -2024,6 +2037,10 @@ export interface OrdersSelect<T extends boolean = true> {
   paymentStatus?: T;
   fulfillmentStatus?: T;
   trackingLink?: T;
+  skipTrackingEmail?: T;
+  resendTrackingEmail?: T;
+  trackingEmailedAt?: T;
+  trackingEmailedLinks?: T;
   refunds?:
     | T
     | {
@@ -2208,7 +2225,6 @@ export interface BlogPostsSelect<T extends boolean = true> {
 export interface BlogMediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

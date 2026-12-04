@@ -5,7 +5,7 @@ import { productsBeforeChange, productsAfterChange, productsAfterDelete } from '
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
-    defaultColumns: ['name', 'price', 'hasVariants', 'status'],
+    defaultColumns: ['name', 'price', 'hasVariants', 'status', 'membersOnly'],
     useAsTitle: 'name',
   },
   access: productsAccess,
@@ -56,6 +56,18 @@ export const Products: CollectionConfig = {
       name: 'slug',
       type: 'text',
       unique: true,
+    },
+    {
+      name: 'membersOnly',
+      type: 'checkbox',
+      label: 'Members only',
+      defaultValue: false,
+      index: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Only logged-in customers can see, find and buy this product. New products start unticked. Changes apply within about 30 seconds of saving.',
+      },
     },
     {
       name: 'sku',

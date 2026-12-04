@@ -50,8 +50,16 @@ function productPages(...slugs: Array<string | null | undefined>): string[] {
 
 // Saving a product (the Save button in the admin, or code that updates stock/price) clears the cached
 // copy of that product's page right away. If the slug was changed, the old address is cleared too.
+// Pages that can show OTHER products too (related products, journal posts) and the sitemap. They only need clearing
+// when the "Members only" box changes, because that decides whether a product may appear on them at all.
+const PAGES_LISTING_OTHER_PRODUCTS = ['/(frontend)/(shop)/products/[slug]', '/(frontend)/journal/[slug]', '/sitemap.xml']
+
 export const productsAfterChange: CollectionAfterChangeHook = async ({ doc, previousDoc }) => {
-  clearCachedPages('productsAfterChange', productPages(doc?.slug, previousDoc?.slug))
+  const lockChanged = Boolean(doc?.membersOnly) !== Boolean(previousDoc?.membersOnly)
+  clearCachedPages('productsAfterChange', [
+    ...productPages(doc?.slug, previousDoc?.slug),
+    ...(lockChanged ? PAGES_LISTING_OTHER_PRODUCTS : []),
+  ])
 }
 
 export const productsAfterDelete: CollectionAfterDeleteHook = async ({ doc }) => {

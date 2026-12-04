@@ -124,6 +124,12 @@ describe('product hooks', () => {
     expect(cleared()).toEqual(['/products/gone', ...ALWAYS])
   })
 
+  it('ticking or unticking "Members only" also clears every page that could show the product elsewhere', async () => {
+    await run(productsAfterChange, { doc: { slug: 'x', membersOnly: true }, previousDoc: { slug: 'x', membersOnly: false } })
+    runQueued()
+    expect(cleared()).toEqual(['/products/x', ...ALWAYS, '/(frontend)/(shop)/products/[slug]', '/(frontend)/journal/[slug]', '/sitemap.xml'])
+  })
+
   it('does not clear a page for a product that has no slug', async () => {
     await run(productsAfterChange, { doc: {} })
     runQueued()

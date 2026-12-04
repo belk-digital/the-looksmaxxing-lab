@@ -1,28 +1,27 @@
 /**
  * Database side of the members-only restriction. SERVER ONLY.
  *
- * Why this looks the way it does: Payload's "not like" filter does NOT add wildcards, so
- * `{ slug: { not_like: 'spray' } }` means "is not exactly 'spray'" and would hide nothing. Instead we ask the
- * database for the restricted products ("slug contains spray, or glp-3rta, or ...", which does add wildcards) and
- * exclude them by id. Doing it in the query (rather than only filtering the results afterwards) keeps paging correct.
+ * Asks for the products whose "Members only" box is ticked and excludes them by id. Doing it in the query (rather than
+ * only filtering the results afterwards) keeps paging correct. Excluding by id also keeps products whose column is
+ * empty (anything created outside the admin) visible, which a "membersOnly is not true" filter would not.
  */
 
 import type { Payload, Where } from 'payload'
-import { RESTRICTED_SLUG_FRAGMENTS, isRestrictedSlug, isRestrictionEnabled } from './restrictedProducts'
+import { isRestrictionEnabled } from './restrictedProducts'
 
 export async function getRestrictedProductIds(payload: Payload): Promise<Array<string | number>> {
   if (!isRestrictionEnabled()) return []
 
   const { docs } = await payload.find({
     collection: 'products',
-    where: { or: RESTRICTED_SLUG_FRAGMENTS.map((fragment) => ({ slug: { contains: fragment } })) },
+    where: { membersOnly: { equals: true } },
     pagination: false,
     depth: 0,
-    select: { slug: true },
+    select: { membersOnly: true },
     overrideAccess: true,
   })
 
-  return docs.filter((doc: any) => isRestrictedSlug(doc.slug)).map((doc: any) => doc.id)
+  return docs.map((doc: any) => doc.id)
 }
 
 /**

@@ -25,6 +25,7 @@ type FakeProduct = Record<string, any>
 const PRODUCTS: FakeProduct[] = [...SPRAY_SLUGS, ...NON_SPRAY_SLUGS].map((slug, index) => ({
   id: index + 1,
   slug,
+  membersOnly: MEMBERS_ONLY_SLUGS.includes(slug), // the "Members only" box
   name: slug.toUpperCase().replace(/-/g, ' '),
   status: 'active',
   isVisible: true,
@@ -141,21 +142,14 @@ async function allShopSlugs(load: (p: { page: number; limit: number }) => Promis
 // ─── The database lookup ─────────────────────────────────────────────────────
 
 describe('finding the restricted products', () => {
-  it('finds exactly the 52 members-only products (49 sprays + 3 gated vials) and asks the database with wildcard "contains"', async () => {
+  it('finds exactly the 52 members-only products (49 sprays + 3 gated vials) and asks the database for the ticked box', async () => {
     const ids = await getRestrictedProductIds(fakePayload as any)
-    expect(ids).toHaveLength(52)
+    expect(ids).toHaveLength(51)
     const expectedIds = PRODUCTS.filter((p) => isMembersOnly(p.slug)).map((p) => p.id)
     expect([...ids].sort()).toEqual([...expectedIds].sort())
 
     const call = state.finds[0]
-    expect(call.where).toEqual({
-      or: [
-        { slug: { contains: 'spray' } },
-        { slug: { contains: 'glp-3rta' } },
-        { slug: { contains: 'tirzepatide' } },
-        { slug: { contains: 'semaglutide' } },
-      ],
-    })
+    expect(call.where).toEqual({ membersOnly: { equals: true } })
     expect(call.overrideAccess).toBe(true) // so it can never recurse into the access rule that uses it
   })
 
@@ -203,7 +197,7 @@ describe('the shop product list', () => {
     state.loggedIn = true
     const slugs = await allShopSlugs((p) => getShopProductsForViewer(p))
     expect(slugs).toHaveLength(98)
-    expect(slugs.filter(isMembersOnly)).toHaveLength(52)
+    expect(slugs.filter(isMembersOnly)).toHaveLength(51)
     for (const slug of GATED_COMPOUND_VIAL_SLUGS) expect(slugs).toContain(slug)
   })
 
@@ -257,7 +251,14 @@ describe('the shop search box (?q=)', () => {
     expect(bare.products).toEqual([])
   })
 
-  it('cannot find GLP-3RTA, Tirzepatide or Semaglutide for a logged-out visitor, by any of their names', async () => {
+  it('finds the public GLP-3RTA vial for a logged-out visitor, but not its spray', async () => {
+    const res = await getShopProductsForViewer({ q: 'glp-3rta' })
+    const slugs = res.products.map((p: any) => p.slug)
+    expect(slugs).toContain('glp-3rta')
+    expect(slugs).not.toContain('glp-3rta-spray')
+  })
+
+  it('cannot find Tirzepatide, Semaglutide or any members-only product for a logged-out visitor, by any of their names', async () => {
     for (const q of ['tirzepatide', 'semaglutide', 'glp-3rta', 'glp 3rta', 'tirz', 'sema', 'reta', 'retatrutide', 'tirzepetide']) {
       const res = await getShopProductsForViewer({ q })
       expect(res.success).toBe(true)
@@ -386,7 +387,7 @@ describe('search', () => {
     expect(body.some((p) => isMembersOnly(p.slug))).toBe(true)
   })
 
-  it('finds no GLP-3RTA, Tirzepatide or Semaglutide for a logged-out visitor, but finds them for a logged-in customer', async () => {
+  it('finds no Tirzepatide, Semaglutide or spray for a logged-out visitor, but finds them for a logged-in customer', async () => {
     for (const q of ['tirzepatide', 'semaglutide', 'glp-3rta', 'retatrutide']) {
       const out = await search(q)
       expect(out.body.some((p) => isMembersOnly(p.slug))).toBe(false)
@@ -442,7 +443,7 @@ describe('the /products list page (cached, shared by everyone)', () => {
 // ─── Checkout guard ──────────────────────────────────────────────────────────
 
 describe('the checkout guard', () => {
-  const basket = (...slugs: string[]) => new Map(slugs.map((slug, i) => [String(i), { slug }]))
+  const basket = (...slugs: string[]) => new Map(slugs.map((slug, i) => [String(i), { slug, membersOnly: MEMBERS_ONLY_SLUGS.includes(slug) }]))
 
   it('allows an ordinary order, logged in or not', async () => {
     expect(await restrictedOrderError(basket('bpc-157', 'tb-500'))).toBeNull()

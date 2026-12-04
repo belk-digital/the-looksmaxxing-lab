@@ -856,26 +856,49 @@ describe('the basket notice for logged-out visitors holding a members-only produ
   })
   const setBasket = (...slugs: string[]) => act(() => useCartStore.setState({ items: slugs.map(line) as any }))
 
-  afterEach(() => act(() => useCartStore.setState({ items: [] })))
+  // The server's answer: these products have the "Members only" box ticked.
+  const TICKED = ['bpc-157-spray', 'tirzepatide', 'semaglutide']
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const asked = new URL(url, 'http://localhost').searchParams.get('slugs')!.split(',')
+      return { ok: true, json: async () => ({ membersOnly: asked.filter((slug) => TICKED.includes(slug)) }) }
+    }))
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    act(() => useCartStore.setState({ items: [] }))
+  })
+  // let the question to the server be answered
+  const answered = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
 
-  it('explains why they cannot check out and offers Log in / Create account that return to the basket', () => {
+  it('explains why they cannot check out and offers Log in / Create account that return to the basket', async () => {
     setBasket('bpc-157', 'bpc-157-spray')
     render(notice('/cart'))
+    await answered()
 
     expect(screen.getByRole('alert').textContent).toContain('members-only products')
     expect(screen.getByRole('link', { name: 'Log in' }).getAttribute('href')).toBe('/login?next=%2Fcart')
     expect(screen.getByRole('link', { name: 'Create account' }).getAttribute('href')).toBe('/register?next=%2Fcart')
   })
 
-  it.each(['glp-3rta', 'tirzepatide', 'semaglutide'])('is shown when the basket holds %s (vial)', (slug) => {
+  it('is not shown for the GLP-3RTA vial, which is public', async () => {
+    setBasket('bpc-157', 'glp-3rta')
+    render(notice('/cart'))
+    await answered()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it.each(['tirzepatide', 'semaglutide'])('is shown when the basket holds %s (vial)', async (slug) => {
     setBasket('bpc-157', slug)
     render(notice('/cart'))
+    await answered()
     expect(screen.getByRole('alert').textContent).toContain('members-only products')
   })
 
-  it('returns to checkout when shown on the checkout page', () => {
+  it('returns to checkout when shown on the checkout page', async () => {
     setBasket('bpc-157-spray')
     render(notice('/checkout'))
+    await answered()
     expect(screen.getByRole('link', { name: 'Log in' }).getAttribute('href')).toBe('/login?next=%2Fcheckout')
   })
 
@@ -886,9 +909,10 @@ describe('the basket notice for logged-out visitors holding a members-only produ
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  it('is not shown when the basket has no members-only product', () => {
+  it('is not shown when the basket has no members-only product', async () => {
     setBasket('bpc-157', 'tb-500')
     render(notice('/cart'))
+    await answered()
     expect(screen.queryByRole('alert')).toBeNull()
   })
 

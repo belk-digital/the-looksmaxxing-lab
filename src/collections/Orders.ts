@@ -2,6 +2,7 @@ import { CollectionConfig } from 'payload'
 import { validateStatusTransition } from '../lib/orders/state'
 import { sql } from '@payloadcms/db-postgres'
 import { afterOrderChange } from '@/hooks/orders'
+import { trackingEmailAfterChange, trackingEmailBeforeChange } from '../lib/orders/trackingEmail'
 
 export const Orders: CollectionConfig = {
   slug: 'orders',
@@ -108,9 +109,11 @@ export const Orders: CollectionConfig = {
           }
         }
       },
+      trackingEmailBeforeChange,
     ],
     afterChange: [
       afterOrderChange,
+      trackingEmailAfterChange,
       async ({ operation, doc }) => {
         if (operation === 'update') {
           // TODO: send status change email (Phase 14)
@@ -312,9 +315,35 @@ export const Orders: CollectionConfig = {
       type: 'text',
       admin: {
         position: 'sidebar',
-        description: 'Provide the tracking link/URL for the customer after shipment.',
+        description: 'The full tracking address, starting with https://. Saving a new link emails it to the customer.',
       },
     },
+    {
+      name: 'skipTrackingEmail',
+      type: 'checkbox',
+      label: "Don't email the customer",
+      admin: { position: 'sidebar', description: 'Tick before saving to change the tracking link quietly. Clears itself.' },
+    },
+    {
+      name: 'resendTrackingEmail',
+      type: 'checkbox',
+      label: 'Send tracking email again',
+      admin: { position: 'sidebar', description: 'Tick and save to email the current tracking link again. Clears itself.' },
+    },
+    {
+      name: 'trackingEmailedAt',
+      type: 'date',
+      label: 'Tracking emailed on',
+      access: { update: () => false },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        date: { pickerAppearance: 'dayAndTime' },
+        description: 'When the current tracking link was emailed. Empty means it has not been.',
+      },
+    },
+    // Every link already emailed for this order, one per line, so the same one is never sent twice by accident.
+    { name: 'trackingEmailedLinks', type: 'textarea', access: { update: () => false }, admin: { hidden: true } },
     {
       name: 'refunds',
       type: 'array',

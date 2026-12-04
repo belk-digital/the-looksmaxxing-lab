@@ -133,3 +133,29 @@ Everything uses a throwaway Postgres on port 54329 through `local-env.cjs`, whic
 The test launcher builds/runs the site in its own folder (`.next-test`, via `LM_DIST_DIR` in `next.config.ts`; not set in normal use), so it never collides with a running `pnpm dev`. The first time Next uses that folder it rewrites `tsconfig.json` - restore it afterwards with `git checkout tsconfig.json` (and `src/app/(payload)/admin/importMap.js` if it shows as changed).
 
 Do not run the project's own `playwright.config.ts` for this - it starts the dev server against the live database.
+
+## "Members only" checkbox on products - rollout (2026-12-05)
+
+**Status: the migration was APPLIED to the live database on 2026-12-05** (product tables saved first and compared afterwards with scripts/subscriptions/products-safety.ts: every earlier value identical, 110 products, 53 ticked).
+
+Which products need a login is now decided by the **Members only** checkbox on each product (admin > Products; tick several in the list and use Edit to change them together). The product's name or address no longer matters. New products start unticked.
+
+**One database migration, and it MUST be applied BEFORE the new code is pushed/deployed** (the new code cannot read products without the new column). It adds `products.members_only` and ticks exactly the products that were members-only before (addresses containing spray, tirzepatide or semaglutide; the GLP-3RTA vial stays public). It ticks only while creating the column, so running it again never undoes an admin's change. Because it fills in values, the runner asks for a backup:
+
+```
+npx tsx scripts/subscriptions/apply-migration.ts --only members-only                              # dry run
+npx tsx scripts/subscriptions/apply-migration.ts --only members-only --apply --i-have-a-backup
+```
+
+The middleware and the basket ask `/api/members-only?slugs=...` for the answer; the middleware reuses it for 30 seconds, so a change in the admin locks or unlocks a product page within about that time. If that endpoint cannot be reached and no earlier answer exists, spray/tirzepatide/semaglutide addresses stay closed.
+
+## "Your order has shipped" email - rollout (2026-12-05)
+
+Saving a new https:// **Tracking link** on an order (by staff or by ShipStation) emails it to the customer. Not for cancelled or refunded orders, never the same link twice. The order has "Don't email the customer", "Send tracking email again" and "Tracking emailed on".
+
+**Status: APPLIED to the live database on 2026-12-05** (143 orders and 262 order items identical before and after). For any other database, apply it before running the new code (4 empty columns on orders; add-only):
+
+```
+npx tsx scripts/subscriptions/apply-migration.ts --only tracking-email                              # dry run
+npx tsx scripts/subscriptions/apply-migration.ts --only tracking-email --apply --additive-only
+```

@@ -111,13 +111,14 @@ export const NON_SPRAY_SLUGS: string[] = [
 ]
 
 /**
- * Vial products that are members-only because of WHICH COMPOUND they are (GLP-3RTA, Tirzepatide, Semaglutide),
- * not because of their format. Added 2026-11-20. Their spray versions are already in SPRAY_SLUGS.
+ * Vial products that are members-only because of WHICH COMPOUND they are (Tirzepatide, Semaglutide), not because of
+ * their format. Added 2026-11-20; the GLP-3RTA vial was removed from this list (made public) on 2026-12-05. Their spray
+ * versions are already in SPRAY_SLUGS.
  */
-export const GATED_COMPOUND_VIAL_SLUGS: string[] = ["glp-3rta", "semaglutide", "tirzepatide"]
+export const GATED_COMPOUND_VIAL_SLUGS: string[] = ["semaglutide", "tirzepatide"]
 
-/** Everything a logged-out visitor can see: the vial and supply products that are not members-only (46). */
+/** Everything a logged-out visitor can see: the vial and supply products that are not members-only (47). */
 export const PUBLIC_SLUGS: string[] = NON_SPRAY_SLUGS.filter((slug) => !GATED_COMPOUND_VIAL_SLUGS.includes(slug))
 
-/** Everything a logged-out visitor can NOT see: all 49 sprays plus the 3 gated vial products (52). */
+/** Everything a logged-out visitor can NOT see: all 49 sprays plus the 2 gated vial products (51). */
 export const MEMBERS_ONLY_SLUGS: string[] = [...SPRAY_SLUGS, ...GATED_COMPOUND_VIAL_SLUGS]

@@ -19,12 +19,12 @@ has run on real orders.
 4. **Cron** `/api/cron/shipstation-sync` (every 30 min) retries failed pushes and records shipments the webhook missed.
 5. **Refund / cancel before shipping** cancels the ShipStation order (or emails support if a label already exists).
 
-## Customer shipped email: OFF by default
+## Customer shipped email
 
-This site has no "your order has shipped" email today (staff only paste a tracking link), so ShipStation does not send
-one either: the customer's email is never sent to ShipStation, and `emailCustomerOnShipment` in the config is `false`.
-Customers see the tracking link on their account order page. If you want an automatic shipped email, say so: it needs a
-`sendTrackingEmail` hook like the sibling sites, then set `emailCustomerOnShipment: true`.
+The order emails the customer "Your order #N has shipped" whenever its tracking link is saved with a new https://
+address (not for cancelled or refunded orders, and never the same link twice). That covers links filled in by
+ShipStation and links pasted by staff. Code: `src/lib/orders/trackingEmail.ts`. The customer's email is still never
+sent to ShipStation, and `emailCustomerOnShipment` in the config stays `false`.
 
 ## Order sidebar
 

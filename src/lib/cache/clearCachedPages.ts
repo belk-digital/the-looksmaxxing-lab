@@ -9,7 +9,9 @@ const NOT_IN_A_REQUEST = /static generation store missing|outside a request scop
 function clearNow(label: string, paths: string[]) {
   for (const path of paths) {
     try {
-      revalidatePath(path)
+      // A path with a [segment] is a route pattern: Next needs to be told it means every page of that kind.
+      if (path.includes('[')) revalidatePath(path, 'page')
+      else revalidatePath(path)
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       if (NOT_IN_A_REQUEST.test(message)) return

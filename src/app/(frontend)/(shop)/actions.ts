@@ -524,7 +524,10 @@ async function queryShopProducts(params: ShopQuery, includeRestricted: boolean) 
       docs = [...docs].sort((a, b) => (rank.get(String(a.id)) ?? 0) - (rank.get(String(b.id)) ?? 0))
     }
 
-    const uiProducts = docs.map(doc => {
+    // Second lock: even if the query above were ever wrong, a members-only product never reaches the public list.
+    const visibleDocs = includeRestricted ? docs : withoutRestricted(docs)
+
+    const uiProducts = visibleDocs.map(doc => {
       let imageUrl = '/temp-products/product-image.png'
       let hoverImageUrl: string | undefined = undefined
 
@@ -603,8 +606,7 @@ async function queryShopProducts(params: ShopQuery, includeRestricted: boolean) 
 
     return {
       success: true,
-      // Second lock: even if the query above were ever wrong, a restricted product never reaches the public list.
-      products: includeRestricted ? uiProducts : withoutRestricted(uiProducts),
+      products: uiProducts,
       totalPages: results.totalPages,
       page: results.page,
       hasNextPage: results.hasNextPage,

@@ -25,6 +25,8 @@
  *   1. 20261020_000000_add_subscriptions         - subscriptions, plans, order/cart/product columns
  *   2. 20261021_000000_add_subscription_coupons  - "valid for subscriptions" coupon settings
  *   3. 20261120_000000_add_member_discount_to_orders - 2 columns on orders (member discount amount + percent)
+ *   4. 20261205_000000_add_product_members_only - "Members only" column on products, ticked for the products locked today
+ *   5. 20261205_120000_add_order_tracking_email_fields - 4 empty columns on orders for the "has shipped" email
  *
  * Safety:
  *   - dry run first: shows exactly what is missing, touches nothing
@@ -38,6 +40,8 @@ import { Client } from 'pg'
 import * as subscriptionsMigration from '../../src/migrations/20261020_000000_add_subscriptions'
 import * as couponsMigration from '../../src/migrations/20261021_000000_add_subscription_coupons'
 import * as memberDiscountMigration from '../../src/migrations/20261120_000000_add_member_discount_to_orders'
+import * as membersOnlyMigration from '../../src/migrations/20261205_000000_add_product_members_only'
+import * as trackingEmailMigration from '../../src/migrations/20261205_120000_add_order_tracking_email_fields'
 
 interface MigrationInfo {
   name: string
@@ -64,6 +68,18 @@ const MIGRATIONS: MigrationInfo[] = [
     statements: memberDiscountMigration.MEMBER_DISCOUNT_UP_STATEMENTS,
     newTables: memberDiscountMigration.EXPECTED_NEW_TABLES,
     newColumns: memberDiscountMigration.EXPECTED_NEW_COLUMNS,
+  },
+  {
+    name: membersOnlyMigration.MIGRATION_NAME,
+    statements: membersOnlyMigration.MEMBERS_ONLY_UP_STATEMENTS,
+    newTables: membersOnlyMigration.EXPECTED_NEW_TABLES,
+    newColumns: membersOnlyMigration.EXPECTED_NEW_COLUMNS,
+  },
+  {
+    name: trackingEmailMigration.MIGRATION_NAME,
+    statements: trackingEmailMigration.TRACKING_EMAIL_UP_STATEMENTS,
+    newTables: trackingEmailMigration.EXPECTED_NEW_TABLES,
+    newColumns: trackingEmailMigration.EXPECTED_NEW_COLUMNS,
   },
 ]
 

@@ -1,34 +1,25 @@
 /**
- * The members-only rule: nasal sprays, and GLP-3RTA / Tirzepatide / Semaglutide in every format, are for
- * logged-in customers only.
+ * The members-only rule: a product with the "Members only" box ticked is for logged-in customers only.
  *
  * What is tested:
- * - The rule sorts the REAL catalogue (all 98 live products) with no mistakes in either direction:
- *   52 members-only (49 sprays + the 3 gated vial products) and 46 public.
+ * - Only the checkbox decides: not the name, not the address.
  * - The login redirect for members-only pages: who is sent where, and that the way back is a safe path.
  * - The kill switch (NEXT_PUBLIC_RESTRICT_SPRAYS=false) turns everything off.
- * - Helpers used by listings and the basket.
+ * - The list helper used by every listing.
  *
- * Pure functions: no database, no network.
+ * Pure functions: no database, no network. (The lookup the middleware makes is in membersOnlyLookup.int.spec.ts.)
  */
 
 import { describe, it, expect, afterEach } from 'vitest'
 import {
-  cartHasRestricted,
   gateRestrictedPath,
-  isRestrictedSlug,
+  isMembersOnly,
   isRestrictionEnabled,
   productSlugFromPath,
   withoutRestricted,
 } from '../../src/lib/access/restrictedProducts'
 import { safeNextPath } from '../../src/lib/auth/safeRedirect'
-import {
-  GATED_COMPOUND_VIAL_SLUGS,
-  MEMBERS_ONLY_SLUGS,
-  NON_SPRAY_SLUGS,
-  PUBLIC_SLUGS,
-  SPRAY_SLUGS,
-} from './fixtures/liveProductSlugs'
+import { MEMBERS_ONLY_SLUGS } from './fixtures/liveProductSlugs'
 
 const savedFlag = process.env.NEXT_PUBLIC_RESTRICT_SPRAYS
 afterEach(() => {
@@ -36,56 +27,38 @@ afterEach(() => {
   else process.env.NEXT_PUBLIC_RESTRICT_SPRAYS = savedFlag
 })
 
-describe('which products are members-only (the real catalogue)', () => {
-  it('has the expected catalogue snapshot', () => {
-    expect(SPRAY_SLUGS).toHaveLength(49)
-    expect(NON_SPRAY_SLUGS).toHaveLength(49)
-    expect(GATED_COMPOUND_VIAL_SLUGS).toHaveLength(3)
-    expect(MEMBERS_ONLY_SLUGS).toHaveLength(52)
-    expect(PUBLIC_SLUGS).toHaveLength(46)
-    // the three gated vials are real non-spray products, and every product is in exactly one group
-    expect(GATED_COMPOUND_VIAL_SLUGS.every((slug) => NON_SPRAY_SLUGS.includes(slug))).toBe(true)
-    expect(new Set([...MEMBERS_ONLY_SLUGS, ...PUBLIC_SLUGS]).size).toBe(98)
+const gate = (pathname: string, membersOnly: boolean, hasToken = false) => gateRestrictedPath({ pathname, hasToken, membersOnly })
+
+describe('the checkbox decides which products are members-only', () => {
+  it('is members-only only when the box is ticked', () => {
+    expect(isMembersOnly({ slug: 'bpc-157', membersOnly: true })).toBe(true)
+    expect(isMembersOnly({ slug: 'bpc-157', membersOnly: false })).toBe(false)
+    // never ticked, or a product created outside the admin
+    expect(isMembersOnly({ slug: 'bpc-157' })).toBe(false)
+    expect(isMembersOnly({ slug: 'bpc-157', membersOnly: null })).toBe(false)
   })
 
-  it.each(SPRAY_SLUGS)('%s (a nasal spray) is restricted', (slug) => {
-    expect(isRestrictedSlug(slug)).toBe(true)
-  })
-
-  it.each(GATED_COMPOUND_VIAL_SLUGS)('%s (a gated compound, vial format) is restricted', (slug) => {
-    expect(isRestrictedSlug(slug)).toBe(true)
-  })
-
-  it.each(PUBLIC_SLUGS)('%s is NOT restricted', (slug) => {
-    expect(isRestrictedSlug(slug)).toBe(false)
-  })
-
-  it('restricts the three compounds in EVERY format, sprays included', () => {
-    for (const compound of ['glp-3rta', 'tirzepatide', 'semaglutide']) {
-      const formats = SPRAY_SLUGS.concat(NON_SPRAY_SLUGS).filter((slug) => slug.includes(compound))
-      expect(formats.length).toBeGreaterThanOrEqual(2) // a vial and a spray product
-      expect(formats.every(isRestrictedSlug)).toBe(true)
-    }
-    // addresses that do not exist yet but follow the same naming
-    expect(isRestrictedSlug('tirzepatide-60mg')).toBe(true)
-    expect(isRestrictedSlug('semaglutide-vial-5mg')).toBe(true)
-    expect(isRestrictedSlug('glp-3rta-30mg')).toBe(true)
-  })
-
-  it('is not fooled by similar names (no other product is caught by accident)', () => {
-    for (const slug of ['glp-3', 'glp-1', 'semax', 'semax-selank', 'sermorelin', 'tesamorelin', 'cagrilintide', 'tirz', 'sema']) {
-      expect(isRestrictedSlug(slug)).toBe(false)
+  it('does not look at the name or address any more', () => {
+    for (const slug of ['bpc-157-spray', 'tirzepatide', 'semaglutide', 'glp-3rta-spray']) {
+      expect(isMembersOnly({ slug, membersOnly: false })).toBe(false)
     }
   })
 
-  it('ignores letter case, and anything that is not a text address', () => {
-    expect(isRestrictedSlug('BPC-157-SPRAY')).toBe(true)
-    expect(isRestrictedSlug('TIRZEPATIDE')).toBe(true)
-    expect(isRestrictedSlug('Semaglutide')).toBe(true)
-    expect(isRestrictedSlug(undefined)).toBe(false)
-    expect(isRestrictedSlug(null)).toBe(false)
-    expect(isRestrictedSlug(42)).toBe(false)
-    expect(isRestrictedSlug('')).toBe(false)
+  it('treats anything that is not a ticked product record as public', () => {
+    for (const value of [undefined, null, 42, 'bpc-157-spray', {}, { membersOnly: 'true' }, { membersOnly: 1 }]) {
+      expect(isMembersOnly(value)).toBe(false)
+    }
+  })
+
+  it('withoutRestricted removes ticked products and keeps everything else, in order', () => {
+    const items = [
+      { slug: 'a', membersOnly: false },
+      { slug: 'b', membersOnly: true },
+      { slug: 'c' },
+      { slug: 'd', membersOnly: true },
+      { slug: 'e-spray', membersOnly: false },
+    ]
+    expect(withoutRestricted(items).map((i) => i.slug)).toEqual(['a', 'c', 'e-spray'])
   })
 })
 
@@ -99,15 +72,11 @@ describe('the kill switch', () => {
     expect(isRestrictionEnabled()).toBe(false)
   })
 
-  it('shows everything to everyone again when switched off', () => {
+  it('shows everything to everyone again when switched off, even ticked products', () => {
     process.env.NEXT_PUBLIC_RESTRICT_SPRAYS = 'false'
-    for (const slug of MEMBERS_ONLY_SLUGS) {
-      expect(isRestrictedSlug(slug)).toBe(false)
-      expect(gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: false })).toEqual({ action: 'allow' })
-    }
-    expect(withoutRestricted([{ slug: 'bpc-157-spray' }, { slug: 'tirzepatide' }, { slug: 'bpc-157' }])).toHaveLength(3)
-    expect(cartHasRestricted([{ product: { slug: 'bpc-157-spray' } }])).toBe(false)
-    expect(cartHasRestricted([{ product: { slug: 'semaglutide' } }])).toBe(false)
+    expect(isMembersOnly({ membersOnly: true })).toBe(false)
+    expect(withoutRestricted([{ membersOnly: true }, { membersOnly: true }])).toHaveLength(2)
+    expect(gate('/products/x', true)).toEqual({ action: 'allow' })
   })
 })
 
@@ -130,79 +99,31 @@ describe('reading a product address from a path', () => {
 })
 
 describe('sending logged-out visitors to the login page', () => {
-  it('redirects a logged-out visitor asking for a spray page, with a way back', () => {
-    const decision = gateRestrictedPath({ pathname: '/products/bpc-157-spray', hasToken: false })
-    expect(decision).toEqual({
+  it('redirects a logged-out visitor asking for a members-only page, with a way back', () => {
+    expect(gate('/products/bpc-157-spray', true)).toEqual({
       action: 'redirect',
       to: '/login?next=%2Fproducts%2Fbpc-157-spray&reason=catalogue',
     })
   })
 
-  it.each(GATED_COMPOUND_VIAL_SLUGS)('redirects a logged-out visitor asking for the %s page, with a way back', (slug) => {
-    expect(gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: false })).toEqual({
-      action: 'redirect',
-      to: `/login?next=%2Fproducts%2F${slug}&reason=catalogue`,
-    })
-    expect(gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: true })).toEqual({ action: 'allow' })
+  it('lets a logged-in visitor through, and anyone to a public product', () => {
+    expect(gate('/products/bpc-157-spray', true, true)).toEqual({ action: 'allow' })
+    expect(gate('/products/bpc-157', false)).toEqual({ action: 'allow' })
   })
 
-  it('lets a logged-in visitor through', () => {
-    expect(gateRestrictedPath({ pathname: '/products/bpc-157-spray', hasToken: true })).toEqual({ action: 'allow' })
-  })
-
-  it('never touches public product pages, whoever is asking', () => {
-    for (const slug of PUBLIC_SLUGS) {
-      expect(gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: false })).toEqual({ action: 'allow' })
-    }
+  it('never touches pages that are not a product page', () => {
     for (const path of ['/', '/shop', '/products', '/journal', '/about', '/cart', '/checkout']) {
-      expect(gateRestrictedPath({ pathname: path, hasToken: false })).toEqual({ action: 'allow' })
+      expect(gate(path, true)).toEqual({ action: 'allow' })
     }
   })
 
-  it('redirects every real members-only page (all 52)', () => {
+  it('produces a way back that the login page will accept (a short path on this site), and says why', () => {
     for (const slug of MEMBERS_ONLY_SLUGS) {
-      const decision = gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: false })
-      expect(decision.action).toBe('redirect')
-    }
-  })
-
-  it('produces a way back that the login page will accept (a short path on this site)', () => {
-    for (const slug of MEMBERS_ONLY_SLUGS) {
-      const decision = gateRestrictedPath({ pathname: `/products/${slug}`, hasToken: false })
+      const decision = gate(`/products/${slug}`, true)
       if (decision.action !== 'redirect') throw new Error('expected a redirect')
-      const next = new URL(decision.to, 'https://example.com').searchParams.get('next')
-      expect(safeNextPath(next)).toBe(`/products/${slug}`)
+      const url = new URL(decision.to, 'https://example.com')
+      expect(safeNextPath(url.searchParams.get('next'))).toBe(`/products/${slug}`)
+      expect(url.searchParams.get('reason')).toBe('catalogue')
     }
-  })
-
-  it('tells the login page why they were sent there', () => {
-    const decision = gateRestrictedPath({ pathname: '/products/bpc-157-spray', hasToken: false })
-    if (decision.action !== 'redirect') throw new Error('expected a redirect')
-    expect(new URL(decision.to, 'https://example.com').searchParams.get('reason')).toBe('catalogue')
-  })
-})
-
-describe('list and basket helpers', () => {
-  it('withoutRestricted removes members-only products and keeps everything else, in order', () => {
-    const items = [
-      { slug: 'bpc-157' },
-      { slug: 'bpc-157-spray' },
-      { slug: 'tb-500' },
-      { slug: 'tirzepatide' },
-      { slug: undefined },
-      { slug: 'glp-3rta-spray' },
-      { slug: 'semaglutide' },
-      { slug: 'glp-3rta' },
-    ]
-    expect(withoutRestricted(items).map((i) => i.slug)).toEqual(['bpc-157', 'tb-500', undefined])
-  })
-
-  it('cartHasRestricted spots a members-only product in the basket', () => {
-    expect(cartHasRestricted([{ product: { slug: 'bpc-157' } }, { product: { slug: 'tb-500-5mg-10mg-45-sprays' } }])).toBe(true)
-    expect(cartHasRestricted([{ product: { slug: 'bpc-157' } }, { product: { slug: 'tirzepatide' } }])).toBe(true)
-    expect(cartHasRestricted([{ product: { slug: 'semaglutide' } }])).toBe(true)
-    expect(cartHasRestricted([{ product: { slug: 'glp-3rta' } }])).toBe(true)
-    expect(cartHasRestricted([{ product: { slug: 'bpc-157' } }, { product: null }, {}])).toBe(false)
-    expect(cartHasRestricted([])).toBe(false)
   })
 })
