@@ -149,7 +149,18 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
-      // 11. Ghost static journal articles — replaced by published CMS articles
+      // 11. Dihexa slug fix — old short slug redirects to canonical slug with size
+      {
+        source: '/products/dihexa',
+        destination: '/products/dihexa-10mg',
+        permanent: true,
+      },
+      {
+        source: '/shop/dihexa',
+        destination: '/products/dihexa-10mg',
+        permanent: true,
+      },
+      // 12. Ghost static journal articles — replaced by published CMS articles
       {
         source: '/journal/peptide-coa-hplc-purity-testing-guide',
         destination: '/journal/why-peptide-purity-matters-in-scientific-research',
