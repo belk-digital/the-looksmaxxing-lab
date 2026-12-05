@@ -11,9 +11,9 @@
 //   - seo_title and seo_description are localized JSONB columns: {"en": "value"}
 //   - Run from repo root where .env with DATABASE_URL exists:
 //       npx ts-node -r tsconfig-paths/register scripts/seo-phase33-update.ts
-//   - TB-500, Pinealon, KLOW Blend, Tesa/IPA size placeholders used for TITLES ONLY
-//     where sizes were not confirmed at audit time. Owner: replace [X]mg before
-//     running if confirmed sizes are known.
+//   - KLOW Blend title has no size (components cannot be named; total mg unconfirmed)
+//     All other sizes sourced from live title tag audit (Phase 3.3, 2026-12-05).
+
 //   - All meta descriptions are research-framed RUO content. Approve before running.
 
 import { Client } from 'pg'
@@ -31,12 +31,12 @@ interface ProductUpdate {
 const UPDATES: ProductUpdate[] = [
   // ── GROUP A: Title rewrites + meta ───────────────────────────────────────
 
-  // TB-500 — confirm actual vial sizes before running; replace [X]mg if known
+  // TB-500 — 2mg & 5mg confirmed from title tag audit
   {
     slug: 'tb-500',
     seoTitle: 'TB-500 2mg & 5mg Vial | Longevia Research',
     seoDescription:
-      'TB-500 research vial. Synthetic Thymosin Beta-4 analogue studied for tissue remodeling. Available in [X]mg. RUO — for licensed research use only.',
+      'TB-500 research vial. Synthetic Thymosin Beta-4 analogue studied for tissue remodeling. Available in 2mg & 5mg. RUO — for licensed research use only.',
   },
 
   // Pinealon — confirm actual vial sizes before running
@@ -47,7 +47,7 @@ const UPDATES: ProductUpdate[] = [
       'Pinealon research vial. Tripeptide studied for neuroprotective mechanisms in preclinical models. For licensed research use only. Longevia Research.',
   },
 
-  // KLOW Blend — cannot name components; "[X]mg" placeholder if total mg confirmable
+  // KLOW Blend — cannot name components; total mg unconfirmed; no size in title
   {
     slug: 'klow-blend',
     seoTitle: 'KLOW Blend Vial | Longevia Research',
@@ -216,7 +216,7 @@ const UPDATES: ProductUpdate[] = [
   // Title and meta drafted; adjust if CMS title differs
   {
     slug: 'ghk-cu',
-    seoTitle: 'GHK-Cu Vial | Longevia Research',
+    seoTitle: 'GHK-Cu 50mg & 100mg Vial | Longevia Research',
     seoDescription:
       'GHK-Cu research vial. Copper-binding tripeptide studied for wound healing and extracellular matrix research. RUO — for licensed research use only.',
   },
