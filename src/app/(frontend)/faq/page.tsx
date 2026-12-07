@@ -10,20 +10,20 @@ const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://longeviaresearch
 export const revalidate = 172800
 
 export const metadata: Metadata = {
-  title: { absolute: 'Research Peptide FAQ — Purity, COAs, Ordering & Shipping | Longevia' },
+  title: { absolute: 'Research Peptide FAQ: Purity, COAs & Ordering | Longevia' },
   description: 'Straight answers on HPLC purity, batch COAs, reconstitution, shipping, and Research Use Only rules from a US-based peptide supplier.',
   alternates: {
     canonical: `${siteUrl}/faq`,
   },
   openGraph: {
     images: [{ url: '/og/og-faq.webp', width: 1200, height: 630, alt: 'Research Peptide FAQ — Longevia Research' }],
-    title: 'Research Peptide FAQ — Purity, COAs, Ordering & Shipping | Longevia',
+    title: 'Research Peptide FAQ: Purity, COAs & Ordering | Longevia',
     description: 'Straight answers on HPLC purity, batch COAs, reconstitution, shipping, and Research Use Only rules from a US-based peptide supplier.',
     url: `${siteUrl}/faq`,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Research Peptide FAQ — Purity, COAs, Ordering & Shipping | Longevia',
+    title: 'Research Peptide FAQ: Purity, COAs & Ordering | Longevia',
     description: 'Straight answers on HPLC purity, batch COAs, reconstitution, shipping, and Research Use Only rules from a US-based peptide supplier.',
     images: ['/og/og-faq.webp'],
   },
