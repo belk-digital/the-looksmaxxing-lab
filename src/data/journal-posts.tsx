@@ -747,7 +747,7 @@ const BPC_2026_FAQS = [
   },
 ]
 
-const GHK_AHK_2026_FAQS: FAQ[] = [
+const GHK_AHK_2026_FAQS = [
   {
     question: "What did the FDA's April 2026 action mean for GHK-Cu?",
     answer:
@@ -3872,10 +3872,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     excerpt:
       'In April 2026 the FDA removed injectable GHK-Cu from the 503A Category 2 list while simultaneously removing non-injectable GHK-Cu from Category 1 — a dual regulatory shift unique among the twelve affected peptides. This article examines what those changes mean for GHK-Cu research procurement, distinguishes AHK-Cu as a structurally separate compound with its own regulatory standing, and outlines what researchers should monitor as the PCAC review process advances.',
     heroImage: '/images/journal/ghk-cu-ahk-cu-regulatory-2026.jpg',
-    author: {
-      name: 'Longevia Research Editorial',
-      title: 'Research Analysis Team',
-    },
+    author: 'Longevia Research Team',
     faqs: GHK_AHK_2026_FAQS,
     content: (
       <>
