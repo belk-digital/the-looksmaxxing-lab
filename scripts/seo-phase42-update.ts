@@ -57,9 +57,10 @@ async function run() {
     const IDEMPOTENCY_MARKER =
       'HHS announced an interim enforcement discretion policy'
 
-    // Anchor: text that uniquely identifies the NOTE paragraph we insert after
+    // Anchor: text that uniquely identifies the regulatory disclaimer paragraph
+    // written by phase 35 — we insert AFTER this paragraph.
     const ANCHOR_TEXT =
-      'This article does not report the committee’s vote outcome'
+      'MOTS-c is sold by Longevia Research for research use only'
 
     // ── 1. Fetch current content ──────────────────────────────────────────
     const { rows } = await client.query(

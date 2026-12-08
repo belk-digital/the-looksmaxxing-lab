@@ -55,13 +55,13 @@ async function run() {
     // Idempotency: a unique string from the new content that cannot appear
     // in the original article. If present, we have already run this update.
     const IDEMPOTENCY_MARKER =
-      'Epithalon is listed in the HHS policy as “Epitalon”'
+      'Epithalon is listed in the HHS policy as "Epitalon"'
 
     // Anchor: text that uniquely identifies the paragraph we insert after.
     // This paragraph closes the PCAC session context and transitions out of
     // the regulatory review section — ideal insertion point for the HHS policy.
     const ANCHOR_TEXT =
-      'Semax, discussed on Longevia’s Semax vs. Selank comparison, was reviewed in the same July 24, 2026 PCAC session'
+      'Epitalon is sold by Longevia Research for research use only'
 
     // ── 1. Fetch current content ──────────────────────────────────────────
     const { rows } = await client.query(
@@ -125,7 +125,7 @@ async function run() {
     //
     const newParagraph = makeParagraph([
       makeTextNode(
-        'A separate but related development followed in October 2026. On October 28, 2026, HHS announced an interim enforcement discretion policy covering six peptides for compounding under section 503A of the Federal Food, Drug, and Cosmetic Act by licensed pharmacies acting on valid prescriptions from licensed physicians. Epithalon is listed in the HHS policy as “Epitalon”—an alternative transliteration of the same tetrapeptide—with no route-specific restriction stated, distinguishing it from other compounds in the same policy that carried administration-route limitations. This policy does not constitute FDA drug approval, does not add Epitalon to the official 503A Bulks List, and is explicitly interim: it remains in effect pending formal rulemaking and may be revised or revoked. The October 2026 HHS policy is a distinct regulatory event from the July 2026 PCAC favorable vote described above; both belong to the same 2026 cycle of heightened federal regulatory attention on peptide compounding. Neither development changes the research-use-only status of Epithalon as a commercially available substance, and neither authorizes consumer sale, self-administration, or clinical use outside a licensed prescriber relationship.'
+        'A separate but related development followed in October 2026. On October 28, 2026, HHS announced an interim enforcement discretion policy covering six peptides for compounding under section 503A of the Federal Food, Drug, and Cosmetic Act by licensed pharmacies acting on valid prescriptions from licensed physicians. Epithalon is listed in the HHS policy as "Epitalon"—an alternative transliteration of the same tetrapeptide—with no route-specific restriction stated, distinguishing it from other compounds in the same policy that carried administration-route limitations. This policy does not constitute FDA drug approval, does not add Epitalon to the official 503A Bulks List, and is explicitly interim: it remains in effect pending formal rulemaking and may be revised or revoked. The October 2026 HHS policy is a distinct regulatory event from the July 2026 PCAC favorable vote described above; both belong to the same 2026 cycle of heightened federal regulatory attention on peptide compounding. Neither development changes the research-use-only status of Epithalon as a commercially available substance, and neither authorizes consumer sale, self-administration, or clinical use outside a licensed prescriber relationship.'
       ),
     ])
 

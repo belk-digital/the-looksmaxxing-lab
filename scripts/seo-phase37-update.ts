@@ -75,9 +75,18 @@ async function run() {
       continue
     }
 
+    // Detect column type: JSONB or varchar
+    const colTypeRes = await client.query(
+      `SELECT data_type FROM information_schema.columns
+       WHERE table_name = 'products' AND column_name = 'name'`
+    )
+    const isJsonb = colTypeRes.rows[0]?.data_type === 'jsonb'
+
     // Verify current value before updating (idempotent guard)
     const checkRes = await client.query(
-      `SELECT name->>'en' AS current_name FROM products WHERE slug = $1`,
+      isJsonb
+        ? `SELECT name->>'en' AS current_name FROM products WHERE slug = $1`
+        : `SELECT name AS current_name FROM products WHERE slug = $1`,
       [slug]
     )
 
@@ -97,16 +106,17 @@ async function run() {
     console.log(`  Updating: ${slug}`)
     console.log(`    Current name: "${dbCurrentName}"`)
     console.log(`    New name:     "${newName}"`)
+    console.log(`    Column type:  ${isJsonb ? 'JSONB' : 'varchar'}`)
 
-    const nameJsonb = JSON.stringify({ en: newName })
-
-    const res = await client.query(
-      `UPDATE products
-       SET name = $1::jsonb,
-           updated_at = NOW()
-       WHERE slug = $2`,
-      [nameJsonb, slug]
-    )
+    const res = isJsonb
+      ? await client.query(
+          `UPDATE products SET name = $1::jsonb, updated_at = NOW() WHERE slug = $2`,
+          [JSON.stringify({ en: newName }), slug]
+        )
+      : await client.query(
+          `UPDATE products SET name = $1, updated_at = NOW() WHERE slug = $2`,
+          [newName, slug]
+        )
 
     if (res.rowCount === 0) {
       console.warn(`  ⚠ No rows updated for: ${slug}`)
