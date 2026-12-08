@@ -579,6 +579,10 @@ export const JOURNAL_POSTS: JournalPost[] = [
     faqs: GHK_FAQS,
     content: (
       <>
+        <p>
+          GHK-Cu (copper peptide GHK) is a naturally occurring tripeptide-copper complex studied for its pharmacokinetic properties and role in tissue-remodelling research. Preclinical studies characterise its absorption, distribution, and plasma half-life across administration routes. GHK-Cu is sold for research use only and is not approved for human therapeutic application.
+        </p>
+
         <p className="first-letter:text-7xl first-letter:font-serif first-letter:float-left first-letter:mr-4 first-letter:text-ink first-letter:mt-2">
           The tripeptide Glycyl-L-Histidyl-L-Lysine (GHK) was first isolated from human plasma in 1973 by Dr. Loren Pickart. Over the subsequent decades, this naturally occurring copper-binding peptide has become one of the most heavily researched compounds in the fields of cellular biology, regenerative medicine, tissue remodeling, and anti-aging research. In biological systems, GHK exhibits a profound and highly specific affinity for copper (Cu2+), forming the complex <Link href="/products/ghk-cu" className="text-blue-600 underline hover:text-blue-800">GHK-Cu</Link>, which acts as a fundamental signaling molecule in the extracellular matrix (ECM).
         </p>
@@ -1112,6 +1116,10 @@ export const JOURNAL_POSTS: JournalPost[] = [
     faqs: CJC_IPAMORELIN_FAQS,
     content: (
       <>
+        <p>
+          CJC-1295 and Ipamorelin are growth hormone secretagogues studied together in preclinical research for their dual-receptor mechanism: CJC-1295 stimulates pituitary GHRH receptors while Ipamorelin independently activates ghrelin receptors (GHS-R), producing an amplified GH pulse. Research models use the combination to study muscle recovery and body composition endpoints. Both compounds are research-use-only and not approved for human therapeutic use.
+        </p>
+
         <p className="first-letter:text-7xl first-letter:font-serif first-letter:float-left first-letter:mr-4 first-letter:text-ink first-letter:mt-2">
           Growth hormone secretagogue research has produced dozens of compounds over the past two decades, but few combinations are studied as extensively — or as consistently paired — as <Link href="/products/cjc-1295-no-dac" className="text-blue-600 underline hover:text-blue-800">CJC-1295</Link> and <Link href="/products/ipamorelin" className="text-blue-600 underline hover:text-blue-800">Ipamorelin</Link>. Sold as a combined <Link href="/products/cjc-ipamorelin" className="text-blue-600 underline hover:text-blue-800">CJC-1295 + Ipamorelin blend</Link>, these two peptides act on distinct, non-competing receptor systems that converge on the same downstream outcome: growth hormone release from the anterior pituitary.
         </p>
