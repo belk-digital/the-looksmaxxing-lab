@@ -153,6 +153,7 @@ export function ProductJsonLd({
       highPrice: highestPrice.toFixed(2),
       offerCount: variants.length,
       hasMerchantReturnPolicy: returnPolicy,
+      shippingDetails,
     }
   } else {
     productSchema.offers = {

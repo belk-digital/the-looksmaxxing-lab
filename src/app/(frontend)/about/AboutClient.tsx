@@ -52,13 +52,13 @@ const SEO_COMPOUNDS = [
     title: "TB-500 (Thymosin Beta-4 Fragment)",
     desc: "A synthetic analogue of the naturally occurring Thymosin Beta-4 protein, studied for its role in actin upregulation, cellular migration, and connective tissue research assays. A core compound in recovery and tissue biology studies.",
     image: "/new-images/longevia-vial.webp",
-    link: "/shop/tb-500"
+    link: "/products/tb-500"
   },
   {
     title: "GHK-Cu (Glycine-Histidine-Lysine Copper Complex)",
     desc: "A naturally occurring copper-binding tripeptide found in human plasma, extensively studied for its roles in tissue remodeling, collagen synthesis signaling, and antioxidant pathway research. A foundational compound in skin biology and cellular health research.",
     image: "/new-images/longevia-vial.webp",
-    link: "/shop/ghk-cu"
+    link: "/products/ghk-cu"
   },
   {
     title: "Tirzepatide - Dual GIP/GLP-1 Receptor Agonist",

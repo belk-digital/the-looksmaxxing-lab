@@ -1080,9 +1080,9 @@ export default function PeptideCalculatorPage() {
 
             <div className="lg:w-1/2 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { name: 'BPC-157 Blend — 5MG', btn: 'Shop BPC-157', link: '/shop/bpc-157-blend' },
-                { name: 'TB-500 — 5MG', btn: 'Shop TB-500', link: '/shop/tb-500' },
-                { name: 'GHK-Cu — 50MG', btn: 'Shop GHK-Cu', link: '/shop/ghk-cu' },
+                { name: 'BPC-157 Blend — 5MG', btn: 'Shop BPC-157', link: '/products/bpc-tb-500' },
+                { name: 'TB-500 — 5MG', btn: 'Shop TB-500', link: '/products/tb-500' },
+                { name: 'GHK-Cu — 50MG', btn: 'Shop GHK-Cu', link: '/products/ghk-cu' },
                 { name: 'Semaglutide — 5MG', btn: 'Shop Semaglutide', link: '/shop/semaglutide' }
               ].map((prod, idx) => (
                 <FadeUp key={idx} delay={0.1 * idx}>

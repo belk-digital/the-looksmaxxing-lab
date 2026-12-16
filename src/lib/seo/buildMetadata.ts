@@ -1,3 +1,26 @@
+/**
+ * Defends against a known CMS data-corruption pattern: a localized text field's raw
+ * locale-object shape leaking into storage as a plain string instead of being resolved
+ * to one locale, e.g. `{ en :  MOTS-C 10mg Vial` (often missing its closing quote/brace).
+ * Without this, that wrapper renders verbatim in the page <title> and meta description.
+ * Any ordinary string (one that doesn't start with `{`) passes through untouched, and a
+ * genuine `{ en: '...' }` object is also unwrapped if one is ever passed in directly.
+ */
+export function sanitizeLocalizedText(value: unknown): string {
+  if (value == null) return ''
+  if (typeof value === 'object') {
+    const obj = value as Record<string, unknown>
+    if (typeof obj.en === 'string') return obj.en
+    const firstString = Object.values(obj).find((v) => typeof v === 'string')
+    return typeof firstString === 'string' ? firstString : ''
+  }
+  if (typeof value !== 'string') return ''
+  const trimmed = value.trim()
+  if (!trimmed.startsWith('{')) return value
+  const match = trimmed.match(/^\{\s*['"]?[a-z]{2}['"]?\s*:\s*['"]?(.*?)['"]?\s*\}?\s*$/i)
+  return match && match[1] ? match[1].trim() : value
+}
+
 const BRAND = 'Longevia Research'
 const BRAND_SEGMENTS = new Set(['longevia research', 'longevia'])
 // Trailing "- Longevia Research" / "– Longevia" style suffixes (non-pipe separators).

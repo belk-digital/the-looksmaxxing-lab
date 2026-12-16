@@ -186,6 +186,18 @@ const nextConfig: NextConfig = {
         destination: '/journal/nad-vs-nmn-vs-nr-research-comparison',
         permanent: true,
       },
+      // 14. KLOW old slug — orphaned page (not in sitemap, not linked from shop grid),
+      // superseded by the KLOW Blend product page. Found via GSC indexing audit, Dec 2026.
+      {
+        source: '/products/klow-80mg',
+        destination: '/products/klow-blend',
+        permanent: true,
+      },
+      {
+        source: '/shop/klow-80mg',
+        destination: '/products/klow-blend',
+        permanent: true,
+      },
     ]
   },
   turbopack: {

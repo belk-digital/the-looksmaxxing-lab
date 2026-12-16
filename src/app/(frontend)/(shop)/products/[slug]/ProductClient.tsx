@@ -828,14 +828,14 @@ ${plan ? 'Replace your cart with this subscription?' : 'Replace your cart with t
           <Link href="/journal/why-peptide-purity-matters-in-scientific-research" className="group flex-1 min-w-[260px] flex items-center gap-4 bg-[#f8fafc] border border-blue-100/50 rounded-2xl px-6 py-5 hover:border-[#5984c4]/40 transition-colors">
             <FlaskConical className="w-6 h-6 text-[#5984c4] shrink-0" strokeWidth={1.5} />
             <div>
-              <div className="text-sm font-bold text-ink">How to Read a COA</div>
-              <div className="text-xs text-ink/50">Understanding HPLC & mass spec purity testing</div>
+              <div className="text-sm font-bold text-ink">How {product.name}&apos;s Purity Is Verified</div>
+              <div className="text-xs text-ink/50">Reading the COA: HPLC & mass spec purity testing explained</div>
             </div>
           </Link>
           <Link href="/journal/how-long-do-peptides-last-after-reconstitution" className="group flex-1 min-w-[260px] flex items-center gap-4 bg-[#f8fafc] border border-blue-100/50 rounded-2xl px-6 py-5 hover:border-[#5984c4]/40 transition-colors">
             <ShieldCheck className="w-6 h-6 text-[#5984c4] shrink-0" strokeWidth={1.5} />
             <div>
-              <div className="text-sm font-bold text-ink">Reconstitution & Storage Guide</div>
+              <div className="text-sm font-bold text-ink">Reconstituting & Storing {product.name}</div>
               <div className="text-xs text-ink/50">Bacteriostatic water, dosing, and cold-chain best practices</div>
             </div>
           </Link>

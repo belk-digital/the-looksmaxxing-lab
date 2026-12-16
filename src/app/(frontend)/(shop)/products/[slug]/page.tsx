@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { Metadata } from 'next'
-import { buildTitle } from '@/lib/seo/buildMetadata'
+import { buildTitle, sanitizeLocalizedText } from '@/lib/seo/buildMetadata'
 import { resolveDescription } from '@/lib/seo/descriptionOverrides'
 import { publicProductsClause } from '@/lib/access/restrictedQuery'
 import { withoutRestricted } from '@/lib/access/restrictedProducts'
@@ -46,7 +46,8 @@ export async function generateMetadata({
   }
 
   const product = docs[0]
-  const rawSeoTitle: string = product.seoTitle || product.name || 'Product'
+  const rawSeoTitle: string =
+    sanitizeLocalizedText(product.seoTitle) || sanitizeLocalizedText(product.name) || 'Product'
   const [firstSegment, ...restSegments] = rawSeoTitle.split('|').map((s) => s.trim())
   // Sibling vial/spray/kit listings can share an identical seoTitle head (e.g. both
   // Dihexa variants start "Dihexa 10mg | ..."). buildTitle only guarantees the first
@@ -66,7 +67,10 @@ export async function generateMetadata({
     }
   }
   const title = buildTitle([titleFirstSegment, ...restSegments].join(' | '))
-  const description = resolveDescription(`/products/${slug}`, product.seoDescription || product.description || '')
+  const description = resolveDescription(
+    `/products/${slug}`,
+    sanitizeLocalizedText(product.seoDescription) || sanitizeLocalizedText(product.description) || '',
+  )
   const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://longeviaresearch.com').replace(
     /\/+$/,
     '',

@@ -8,14 +8,14 @@ const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://longeviaresearch
 export const revalidate = 86400
 
 export const metadata = {
-  title: { absolute: buildTitle('Affiliate Program | Earn 15% Commission') },
-  description: buildDescription('Join the Longevia Research affiliate program — earn 15% commission per referred sale. Real-time tracking and fast payouts.'),
+  title: { absolute: buildTitle('Research Peptide Affiliate Program | Earn 15% Commission') },
+  description: buildDescription('Join the Longevia Research peptide affiliate program — earn 15% commission per referred sale. Real-time tracking and fast payouts.'),
   alternates: {
     canonical: `${siteUrl}/affiliates`,
   },
   openGraph: {
     images: [{ url: '/og/og-affiliates.webp', width: 1200, height: 630, alt: 'Affiliate Program — Longevia Research' }],
-    title: 'Affiliate Program',
+    title: 'Research Peptide Affiliate Program',
     description: 'Earn 15% commission on every referral. Join our research peptide affiliate program today.',
     url: `${siteUrl}/affiliates`,
   },

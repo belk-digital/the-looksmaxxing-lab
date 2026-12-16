@@ -106,6 +106,12 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       title: 'Tesamorelin vs. GLP-3 (Rt): Visceral Fat Research',
       subtitle: 'Comparing GHRH analog and triple agonist approaches to visceral adipose research',
     },
+ 
+    {
+      slug: 'best-growth-hormone-secretagogue-peptides-compared',
+      title: 'Best GH Secretagogue Peptides Compared',
+      subtitle: 'Tesamorelin vs. CJC-1295 vs. Ipamorelin: head-to-head research comparison',
+    },
   ],
   'kisspeptin': [
     {
@@ -139,12 +145,24 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       title: 'NAD+ vs. NMN vs. NR: Research Comparison',
       subtitle: 'Comparative review of NAD+ precursors in cellular energy and longevity research',
     },
+ 
+    {
+      slug: 'floating-particles-reconstituted-nad-glutathione-vial',
+      title: 'Floating Particles After Reconstitution',
+      subtitle: 'What visible particulates in a reconstituted NAD+ or glutathione vial do and don\'t indicate',
+    },
   ],
   'nad-plus-500mg-1000mg-45-sprays': [
     {
       slug: 'nad-vs-nmn-vs-nr-research-comparison',
       title: 'NAD+ vs. NMN vs. NR: Research Comparison',
       subtitle: 'Comparative review of NAD+ precursors in cellular energy and longevity research',
+    },
+ 
+    {
+      slug: 'floating-particles-reconstituted-nad-glutathione-vial',
+      title: 'Floating Particles After Reconstitution',
+      subtitle: 'What visible particulates in a reconstituted NAD+ or glutathione vial do and don\'t indicate',
     },
   ],
   'cjc-1295-no-dac': [
@@ -166,6 +184,12 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'cjc-1295-ipamorelin-muscle-recovery-research',
       title: 'CJC-1295 + Ipamorelin: GH Axis Research',
       subtitle: 'CJC-1295 and Ipamorelin: GHRH receptor and GHS-R1a pharmacology in GH axis research',
+    },
+ 
+    {
+      slug: 'best-growth-hormone-secretagogue-peptides-compared',
+      title: 'Best GH Secretagogue Peptides Compared',
+      subtitle: 'Tesamorelin vs. CJC-1295 vs. Ipamorelin: head-to-head research comparison',
     },
   ],
   'mt2-spray': [
@@ -197,6 +221,12 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'semax-nasal-spray-dosing-mixing-storage-guide',
       title: 'Semax Nasal Spray: Dosing, Mixing & Storage',
       subtitle: 'Reconstitution protocol, concentration math, and intranasal administration guide',
+    },
+ 
+    {
+      slug: 'semax-mechanism-bdnf-ngf-acth',
+      title: 'Semax Mechanism of Action',
+      subtitle: 'BDNF/NGF upregulation and ACTH(4-10) analogue pharmacology explained',
     },
   ],
 
@@ -296,12 +326,24 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       title: 'Semax Nasal Spray: Dosing, Mixing & Storage',
       subtitle: 'Reconstitution protocol, concentration math, and intranasal administration guide',
     },
+ 
+    {
+      slug: 'semax-mechanism-bdnf-ngf-acth',
+      title: 'Semax Mechanism of Action',
+      subtitle: 'BDNF/NGF upregulation and ACTH(4-10) analogue pharmacology explained',
+    },
   ],
   'semax-10mg-30mg-90-sprays': [
     {
       slug: 'semax-nasal-spray-dosing-mixing-storage-guide',
       title: 'Semax Nasal Spray: Dosing, Mixing & Storage',
       subtitle: 'Reconstitution protocol, concentration math, and intranasal administration guide',
+    },
+ 
+    {
+      slug: 'semax-mechanism-bdnf-ngf-acth',
+      title: 'Semax Mechanism of Action',
+      subtitle: 'BDNF/NGF upregulation and ACTH(4-10) analogue pharmacology explained',
     },
   ],
   'semax-selank': [
@@ -335,6 +377,12 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'endotoxin-lal-testing-peptide-coa',
       title: 'Endotoxin & LAL Testing on a Peptide COA',
       subtitle: 'Why the endotoxin row matters and what <1 EU/mg means for research quality',
+    },
+ 
+    {
+      slug: 'floating-particles-reconstituted-nad-glutathione-vial',
+      title: 'Floating Particles After Reconstitution',
+      subtitle: 'What visible particulates in a reconstituted NAD+ or glutathione vial do and don\'t indicate',
     },
   ],
   'klow-blend': [
@@ -423,9 +471,9 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
   ],
   'sermorelin': [
     {
-      slug: 'cjc-1295-ipamorelin-muscle-recovery-research',
-      title: 'CJC-1295 + Ipamorelin: GH Axis Research',
-      subtitle: 'GHRH analogue benchmarking in growth hormone axis secretagogue research',
+      slug: 'sermorelin-research-guide-mechanism-gh-secretagogue-comparison',
+      title: 'Sermorelin Research Guide',
+      subtitle: 'Mechanism, dosing considerations, and GH secretagogue comparison',
     },
   ],
   'oxytocin': [
@@ -433,6 +481,41 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'oxytocin-research-mechanism-social-bonding-pathways',
       title: 'Oxytocin: Mechanism & Social Bonding Research',
       subtitle: 'OXTR signaling, neurohypophyseal release pathways, and social behavior models',
+    },
+  ],
+  'pinealon': [
+    {
+      slug: 'pinealon-peptide-guide-benefits-dosage-reconstitution',
+      title: 'Pinealon Research Guide',
+      subtitle: 'Benefits, dosage considerations, and reconstitution for research use',
+    },
+  ],
+  'kpv': [
+    {
+      slug: 'stack-research-peptides-safe-combinations-avoid',
+      title: 'Stacking Research Peptides: Safe Combinations',
+      subtitle: 'KPV as part of multi-peptide research blends, including KLOW',
+    },
+  ],
+  'ahk-cu': [
+    {
+      slug: 'ghk-cu-pharmacokinetics',
+      title: 'The Pharmacokinetics of GHK-Cu',
+      subtitle: 'Copper-peptide pharmacokinetics and tripeptide/tetrapeptide structural comparison',
+    },
+  ],
+  'igf-1-lr3': [
+    {
+      slug: 'cjc-1295-ipamorelin-muscle-recovery-research',
+      title: 'CJC-1295 & Ipamorelin: Muscle Recovery Research',
+      subtitle: 'GH-axis secretagogue research relevant to IGF-1 signaling pathways',
+    },
+  ],
+  'kpv-10mg-45-sprays': [
+    {
+      slug: 'stack-research-peptides-safe-combinations-avoid',
+      title: 'Stacking Research Peptides: Safe Combinations',
+      subtitle: 'KPV as part of multi-peptide research blends, including KLOW',
     },
   ],
 

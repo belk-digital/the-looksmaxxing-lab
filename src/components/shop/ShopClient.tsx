@@ -280,7 +280,7 @@ function ShopClientInner({ initialProducts, totalPages, categories }: ShopClient
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-body-lg lg:text-xl text-ink/70 max-w-[720px] mx-auto text-center mt-6 sm:mt-12 leading-relaxed px-6"
           >
-            Browse our complete catalog of research-grade compounds — from GLP-1 receptor agonists to growth-factor peptides and NAD⁺ precursors. Filter by category and availability to find the compound your protocol requires. All products are strictly for laboratory and research use only.
+            Browse our complete catalog of research-grade compounds — from GLP-1 receptor agonists to growth-factor peptides, NAD⁺ precursors, and custom research peptide blends. Filter by category and availability to find the compound your protocol requires. All products are strictly for laboratory and research use only.
           </motion.p>
 
         </div>
