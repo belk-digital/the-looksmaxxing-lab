@@ -14,6 +14,7 @@ interface ProductJsonLdProps {
   averageRating?: number
   reviewCount?: number
   reviews?: { author: string; datePublished: string; reviewBody: string; reviewRating: number }[]
+  faqs?: { question: string; answer: string }[]
 }
 
 export function ProductJsonLd({
@@ -30,6 +31,7 @@ export function ProductJsonLd({
   averageRating,
   reviewCount,
   reviews,
+  faqs,
 }: ProductJsonLdProps) {
   const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://longeviaresearch.com').replace(
     /\/+$/,
@@ -191,6 +193,22 @@ export function ProductJsonLd({
   }
 
   const schemas: Record<string, unknown>[] = [productSchema, breadcrumbSchema]
+
+  if (faqs && faqs.length > 0) {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    }
+    schemas.push(faqSchema)
+  }
 
   return (
     <>

@@ -17,6 +17,16 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       title: 'Stacking Research Peptides: Safe Combinations',
       subtitle: 'Mechanistic breakdown of BPC-157 angiogenesis and cellular repair pathways',
     },
+    {
+      slug: 'bpc-157-research-status-2026',
+      title: 'BPC-157 Research Status 2026',
+      subtitle: 'Current preclinical research landscape and study context for BPC-157',
+    },
+    {
+      slug: 'bpc-157-compounding-status-2026',
+      title: 'BPC-157 Compounding Status 2026',
+      subtitle: 'PCAC vote, HHS interim policy, and what it means for the research context',
+    },
   ],
   'tb-500': [
     {
@@ -30,6 +40,11 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'ghk-cu-pharmacokinetics',
       title: 'The Pharmacokinetics of GHK-Cu',
       subtitle: 'Fibroblast activation, collagen synthesis, and clinical implications',
+    },
+    {
+      slug: 'ghk-cu-ahk-cu-regulatory-update-2026',
+      title: 'GHK-Cu and AHK-Cu Regulatory Update 2026',
+      subtitle: 'Category removal, pending PCAC review, and research context',
     },
   ],
   'semaglutide': [
@@ -502,6 +517,11 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       slug: 'ghk-cu-pharmacokinetics',
       title: 'The Pharmacokinetics of GHK-Cu',
       subtitle: 'Copper-peptide pharmacokinetics and tripeptide/tetrapeptide structural comparison',
+    },
+    {
+      slug: 'ghk-cu-ahk-cu-regulatory-update-2026',
+      title: 'GHK-Cu and AHK-Cu Regulatory Update 2026',
+      subtitle: 'Category removal, pending PCAC review, and research context',
     },
   ],
   'igf-1-lr3': [

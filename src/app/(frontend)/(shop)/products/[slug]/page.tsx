@@ -474,6 +474,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         averageRating={rawProduct.averageRating || 0}
         reviewCount={rawProduct.reviewCount || 0}
         reviews={mappedReviews}
+        faqs={mappedFaqs}
       />
       <main className="mt-20 flex-1">
         <ProductClient
