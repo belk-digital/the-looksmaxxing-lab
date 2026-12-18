@@ -110,11 +110,6 @@ const GLP1_FAQS = [
       'Every production batch of our Semaglutide and Tirzepatide is tested by an independent, third-party US laboratory. You can find the lot-specific, downloadable test results for all metabolic and structural peptides in our COA Library.',
   },
   {
-    question: 'Can I order Tirzepatide or Semaglutide without a medical prescription?',
-    answer:
-      'Yes, but strictly for laboratory research. The compounds sold by Longevia Research are classified as Research Use Only (RUO) laboratory reagents. They are strictly not for human consumption or therapeutic intervention, and thus do not require a prescription for qualified researchers.',
-  },
-  {
     question: 'How do I calculate the correct concentration for my in-vitro assays?',
     answer:
       'Molar concentration depends on the exact mass of the lyophilized powder and the precise volume of the diluent added. To easily calculate precise dosages for experimental applications, researchers should consult our Peptide Reconstitution and Storage Guide.',
@@ -273,12 +268,6 @@ const TESAMORELIN_GLP_3_RT_FAQS = [
     question: "Where can I verify the purity of Longevia Research's Tesamorelin and GLP-3 (Rt)?",
     answer:
       'Every production batch is tested by an independent, third-party US laboratory. Lot-specific Certificates of Analysis for both compounds are publicly available in our COA Library, allowing researchers to verify identity and purity before use.',
-  },
-  {
-    question:
-      'Do I need a prescription to order Tesamorelin or GLP-3 (Rt) for laboratory research?',
-    answer:
-      'No. Both compounds sold by Longevia Research are classified strictly as Research Use Only (RUO) laboratory reagents. They are not approved therapeutics and are not intended for human consumption, so no prescription is required for qualified researchers.',
   },
 ]
 
@@ -505,39 +494,6 @@ const MOTSC_FAQS = [
     question: 'Where can I buy MOTS-c peptide for research?',
     answer:
       'Longevia Research supplies research-grade MOTS-c synthesized in US-based, ISO-certified facilities with ≥99% HPLC purity, LC-MS identity verification, and lot-specific COA documentation. All products are for research use only.',
-  },
-]
-
-const GLP3_FAQS = [
-  {
-    question: 'What is GLP-3 peptide?',
-    answer:
-      'GLP-3 is a synthetic research peptide that functions as a triple receptor agonist, simultaneously engaging glucagon-like peptide-1 receptors (GLP-1R), glucose-dependent insulinotropic polypeptide receptors (GIPR), and glucagon receptors (GCGR). It is modeled after the investigational compound GLP-3 (Rt) and is used in laboratory settings as a reference compound for studying multi-receptor metabolic signaling. It is not intended for human consumption.',
-  },
-  {
-    question: 'How does GLP-3 differ from GLP-1 peptides like semaglutide?',
-    answer:
-      'Semaglutide activates only the GLP-1 receptor. GLP-3 activates three receptors simultaneously — GLP-1R, GIPR, and GCGR — in a single molecule. The glucagon receptor component adds hepatic fat oxidation and increased energy expenditure pathways that are not accessible through GLP-1 agonism alone, making GLP-3 a mechanistically distinct compound class for research purposes.',
-  },
-  {
-    question: 'What is the difference between GLP-3 and tirzepatide?',
-    answer:
-      'Tirzepatide is a dual agonist targeting GLP-1 and GIP receptors. GLP-3 adds a third receptor target — the glucagon receptor (GCGR) — creating a broader engagement profile. In preclinical models, this triple-agonist mechanism has been associated with additional metabolic effects, including direct hepatic fat oxidation, that dual agonists do not produce.',
-  },
-  {
-    question: 'Is GLP-3 the same as GLP-3 (Rt)?',
-    answer:
-      "GLP-3 is the research peptide community's designation for a triple GLP-1/GIP/glucagon receptor agonist modeled after Eli Lilly's investigational compound GLP-3 (Rt) (LY-3437943). Research-grade GLP-3 is used as a laboratory reference compound and is structurally distinct from the clinical drug product studied in Eli Lilly's TRIUMPH trial program.",
-  },
-  {
-    question: 'What purity standard should GLP-3 meet for research?',
-    answer:
-      'Research-grade GLP-3 should meet a minimum of ≥99% HPLC-verified purity, confirmed by independent third-party testing. LC-MS mass spectrometry should verify molecular identity, and each batch should ship with a lot-specific Certificate of Analysis.',
-  },
-  {
-    question: 'Where can I buy GLP-3 peptide for research?',
-    answer:
-      'Longevia Research is expanding its catalog to include research-grade GLP-3 synthesized in US-based, ISO-certified facilities with ≥99% HPLC purity, LC-MS identity verification, and lot-specific COA documentation. Visit our shop to view current triple-agonist research compound availability. All products are for research use only.',
   },
 ]
 
@@ -2744,15 +2700,9 @@ export const JOURNAL_POSTS: JournalPost[] = [
           Researchers will frequently encounter the term "GLP-3" used within the peptide research
           community to describe this same triple-receptor mechanism class. GLP-3 is not a distinct
           compound — it is a research-community designation for a triple GLP-1/GIP/glucagon agonist
-          modeled after GLP-3 (Rt)'s receptor profile. Our companion guide,{' '}
-          <Link
-            href="/journal/glp-3-peptide-triple-agonist-research-guide"
-            className="text-blue-600 underline hover:text-blue-800"
-          >
-            GLP-3 Peptide: Triple Receptor Agonism and Mechanism of Action
-          </Link>
-          , covers this nomenclature distinction and the broader triple-agonist research landscape
-          in more detail.
+          modeled after GLP-3 (Rt)'s receptor profile, and the two terms are used interchangeably
+          throughout the research literature to refer to the same tri-pathway mechanism described
+          above.
         </p>
 
         <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
@@ -2805,218 +2755,12 @@ export const JOURNAL_POSTS: JournalPost[] = [
         </p>
 
         <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          Comprehensive Frequently Asked Questions (FAQ)
-        </h2>
-
-        <div className="space-y-6">
-          {GLP_3_RT_FAQS.map((faq, idx) => (
-            <div key={idx}>
-              <h4 className="font-bold text-ink">{faq.question}</h4>
-              <p className="text-ink-muted">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
-      </>
-    ),
-  },
-  {
-    slug: 'glp-3-peptide-triple-agonist-research-guide',
-    title:
-      'GLP-3 Peptide: Triple Receptor Agonism, Mechanism of Action, and What Researchers Need to Know in 2026',
-    category: 'Emerging',
-    date: 'July 22, 2026',
-    readTime: '19 min read',
-    excerpt:
-      'What is GLP-3 peptide? A research-grade guide to the triple GLP-1/GIP/glucagon receptor agonist — mechanism, receptor biology, preclinical data, and sourcing standards for 2026.',
-    heroImage: '/journal-images/glp-3-triple-receptor-agonist-hero.webp',
-    author: 'Longevia Research Team',
-    faqs: GLP3_FAQS,
-    content: (
-      <>
-        <p className="first-letter:float-left first-letter:mr-4 first-letter:mt-2 first-letter:font-serif first-letter:text-7xl first-letter:text-ink">
-          GLP-3 peptide has rapidly emerged as one of the most discussed research compounds in
-          metabolic peptide science heading into the second half of 2026. Unlike its predecessors in
-          the incretin peptide class — single-pathway GLP-1 analogs such as semaglutide, and dual
-          GLP-1/GIP agonists such as tirzepatide — GLP-3 engages three G protein-coupled receptors
-          simultaneously: the glucagon-like peptide-1 receptor (GLP-1R), the glucose-dependent
-          insulinotropic polypeptide receptor (GIPR), and the glucagon receptor (GCGR).
-        </p>
-
-        <p>
-          This triple-agonist profile represents a structural departure from every prior generation
-          of incretin-based research compound, and it is the reason GLP-3 has drawn accelerating
-          interest from metabolic researchers, endocrinology laboratories, and peptide scientists
-          worldwide. This guide provides a research-oriented overview of GLP-3's receptor biology,
-          molecular architecture, preclinical evidence base, and sourcing considerations — written
-          for laboratory professionals, not consumers. All compounds referenced are for research use
-          only.
-        </p>
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          What Is GLP-3 Peptide? Defining the Triple-Agonist Class
-        </h2>
-
-        <p>
-          In current research nomenclature, GLP-3 refers to a synthetic peptide analog modeled after
-          the investigational compound{' '}
-          <Link
-            href="/journal/glp-3-rt-peptide-triple-agonist-research-guide"
-            className="text-blue-600 underline hover:text-blue-800"
-          >
-            GLP-3 (Rt)
-          </Link>{' '}
-          (LY-3437943), developed by Eli Lilly. The designation "GLP-3" is used within the research
-          peptide community to distinguish this triple-receptor compound class from single-pathway
-          GLP-1 analogs and dual GLP-1/GIP agonists. It is not a naturally occurring peptide
-          hormone; rather, it is a synthetic construct engineered to co-activate three distinct
-          metabolic receptor systems within a single molecular framework.
-        </p>
-
-        <p>
-          The compound's structure incorporates several pharmacological enhancements over endogenous
-          incretin hormones: a C18 fatty diacid moiety for albumin binding and extended circulating
-          half-life, an alpha-aminoisobutyric acid (Aib) substitution for proteolytic resistance,
-          and a carefully balanced agonist potency ratio across all three receptor targets. This
-          engineering enables once-weekly research dosing protocols in preclinical models — a
-          significant advancement over native GLP-1, which has a plasma half-life measured in
-          minutes.
-        </p>
-
-        <Image
-          src="/journal-images/glp-3-receptor-biology-diagram.webp"
-          alt="Diagram of GLP-3 simultaneously engaging GLP-1, GIP, and glucagon receptors"
-          width={800}
-          height={450}
-          className="my-8 w-full rounded-2xl object-cover shadow-lg"
-        />
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          Receptor Biology: How GLP-3 Engages Three Distinct Metabolic Pathways
-        </h2>
-
-        <p>
-          GLP-1 receptor activation is the foundational mechanism shared across the entire incretin
-          peptide research class — stimulating glucose-dependent insulin secretion, suppressing
-          glucagon release, delaying gastric emptying, and modulating hypothalamic appetite
-          signaling. GLP-3 retains full GLP-1R agonist activity as its baseline layer.
-        </p>
-
-        <p>
-          GIP receptor activation adds a second, complementary incretin axis. Dual GLP-1/GIP agonism
-          — the mechanism studied in tirzepatide — has demonstrated additive effects on insulin
-          secretion and glycemic regulation. GLP-3 incorporates this dual layer as its intermediate
-          mechanistic tier.
-        </p>
-
-        <p>
-          The glucagon receptor component is what distinguishes GLP-3 from every prior compound
-          class. In isolation, glucagon receptor agonism promotes hepatic glucose output and
-          glycogenolysis — effects that would seem counterproductive in metabolic research. However,
-          when combined with concurrent GLP-1R and GIPR agonism, the insulinotropic effects of those
-          pathways counterbalance the glycemic impact of glucagon signaling while preserving the
-          metabolic rate increase. The net result observed in preclinical models is a compound that
-          adds hepatic fat oxidation and elevated basal energy expenditure — pathways not accessible
-          through GLP-1 or dual GLP-1/GIP agonism alone.
-        </p>
-
-        <Image
-          src="/journal-images/glp-3-glucagon-energy-expenditure.webp"
-          alt="Illustration of glucagon receptor engagement driving basal energy expenditure"
-          width={800}
-          height={450}
-          className="my-8 w-full rounded-2xl object-cover shadow-lg"
-        />
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          GLP-3 vs. Semaglutide vs. Tirzepatide: A Receptor Comparison for Researchers
-        </h2>
-
-        <div className="my-8 overflow-x-auto">
-          <table className="w-full border-collapse text-body-md">
-            <thead>
-              <tr className="border-b-2 border-ink">
-                <th className="py-3 pr-4 text-left font-bold text-ink">Attribute</th>
-                <th className="py-3 pr-4 text-left font-bold text-ink">Semaglutide</th>
-                <th className="py-3 pr-4 text-left font-bold text-ink">Tirzepatide</th>
-                <th className="py-3 text-left font-bold text-ink">GLP-3</th>
-              </tr>
-            </thead>
-            <tbody className="text-ink-muted">
-              <tr className="border-b border-border-subtle">
-                <td className="py-3 pr-4 font-medium text-ink">GLP-1R activation</td>
-                <td className="py-3 pr-4">Yes</td>
-                <td className="py-3 pr-4">Yes</td>
-                <td className="py-3">Yes</td>
-              </tr>
-              <tr className="border-b border-border-subtle">
-                <td className="py-3 pr-4 font-medium text-ink">GIPR activation</td>
-                <td className="py-3 pr-4">No</td>
-                <td className="py-3 pr-4">Yes</td>
-                <td className="py-3">Yes</td>
-              </tr>
-              <tr className="border-b border-border-subtle">
-                <td className="py-3 pr-4 font-medium text-ink">GCGR activation</td>
-                <td className="py-3 pr-4">No</td>
-                <td className="py-3 pr-4">No</td>
-                <td className="py-3">Yes</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-medium text-ink">Hepatic fat oxidation</td>
-                <td className="py-3 pr-4">Indirect</td>
-                <td className="py-3 pr-4">Indirect</td>
-                <td className="py-3">Direct (via GCGR)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p>
-          This comparison illustrates why GLP-3 has attracted rapid research interest: it offers
-          receptor coverage that subsumes the mechanisms of both prior generations while adding a
-          metabolically distinct glucagon-mediated pathway. For researchers designing comparative
-          studies, GLP-3 serves as the broadest-spectrum reference compound currently available in
-          the incretin class.
-        </p>
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          Preclinical Evidence Base: What Published Research Shows
-        </h2>
-
-        <p>
-          The scientific interest in GLP-3's triple-agonist mechanism is grounded in published
-          preclinical and early-phase clinical data on the parent compound GLP-3 (Rt). A Phase 2
-          trial published in the New England Journal of Medicine (Jastreboff et al., 2023) evaluated
-          GLP-3 (Rt) in 338 adults with obesity over 48 weeks, with the highest-dose cohort
-          demonstrating mean body weight reductions exceeding 24% from baseline. Subsequent Phase 2
-          data in type 2 diabetes populations (Rosenstock et al., Lancet, 2023) demonstrated
-          significant HbA1c reductions alongside body weight effects. The Phase 3 TRIUMPH program
-          reported topline results from TRIUMPH-1 in May 2026, confirming the dose-dependent weight
-          reduction profile at 80 weeks. For a full breakdown of this trial data and the compound's
-          molecular architecture, see our companion guide,{' '}
-          <Link
-            href="/journal/glp-3-rt-peptide-triple-agonist-research-guide"
-            className="text-blue-600 underline hover:text-blue-800"
-          >
-            GLP-3 (Rt) Peptide: Complete Research Guide to the Triple Agonist
-          </Link>
-          .
-        </p>
-
-        <p>
-          It is important for researchers to understand that this clinical data pertains to the
-          investigational drug product studied in controlled human trials — not to research-grade
-          peptide material. Research-grade GLP-3 is used in preclinical laboratory settings as a
-          reference compound for studying triple receptor agonism, GPCR signal transduction, and
-          multi-receptor crosstalk. It is not for human use.
-        </p>
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
           Why GLP-3 Research Interest Is Accelerating in 2026
         </h2>
 
         <ul className="my-6 list-disc space-y-4 pl-6 text-body-lg text-ink">
           <li>
-            <strong>Mechanistic novelty.</strong> GLP-3 is among the first commercially available
+            <strong>Mechanistic novelty.</strong> GLP-3 (Rt) is among the first commercially available
             research peptides offering simultaneous engagement of three metabolic receptor systems,
             filling a gap for laboratories studying GPCR biology and multi-target pharmacology.
           </li>
@@ -3026,74 +2770,38 @@ export const JOURNAL_POSTS: JournalPost[] = [
             researchers who may not have previously worked with incretin compounds.
           </li>
           <li>
-            <strong>Differentiation from saturated categories.</strong> GLP-3's glucagon receptor
+            <strong>Differentiation from saturated categories.</strong> The glucagon receptor
             component opens new experimental questions — hepatic fat oxidation kinetics, energy
             expenditure modeling, and glucagon-mediated thermogenesis — that remain largely
             unexplored.
           </li>
           <li>
-            <strong>Synthesis maturation.</strong> Research-grade GLP-3 availability has expanded
+            <strong>Synthesis maturation.</strong> Research-grade GLP-3 (Rt) availability has expanded
             substantially in 2026 as peptide synthesis protocols have matured, with HPLC-verified
             material meeting research purity standards now reliably accessible from qualified
             US-based suppliers.
           </li>
         </ul>
 
-        <Image
-          src="/journal-images/glp-3-hplc-synthesis-lab.webp"
-          alt="Laboratory HPLC synthesis verification workflow for research-grade GLP-3 peptide"
-          width={800}
-          height={450}
-          className="my-8 w-full rounded-2xl object-cover shadow-lg"
-        />
-
-        <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
-          Sourcing Standards: What to Verify Before Procuring GLP-3 for Research
-        </h2>
-
-        <p>
-          As with any research peptide, the quality of GLP-3 material directly impacts experimental
-          reproducibility. Researchers should verify HPLC purity ≥99% confirmed by independent
-          third-party testing, LC-MS identity verification confirming the exact molecular weight
-          matches the target GLP-3 sequence, a lot-specific Certificate of Analysis shipped with
-          every batch, and US-based synthesis in ISO-certified facilities.
-        </p>
-
-        <p>
-          <Link href="/" className="text-blue-600 underline hover:text-blue-800">
-            Longevia Research
-          </Link>{' '}
-          is expanding its catalog of triple-agonist research compounds, synthesized in US-based
-          facilities and independently verified by third-party HPLC and LC-MS testing, with
-          lot-specific COA documentation for every batch. Researchers can access our full{' '}
-          <Link href="/certificates" className="text-blue-600 underline hover:text-blue-800">
-            COA library
-          </Link>{' '}
-          and browse current availability in our{' '}
-          <Link href="/shop" className="text-blue-600 underline hover:text-blue-800">
-            shop
-          </Link>
-          .
-        </p>
-
         <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
           Reconstitution and Storage Considerations
         </h2>
 
         <p>
-          GLP-3 is supplied as a lyophilized (freeze-dried) powder requiring reconstitution prior to
-          laboratory use. Researchers should follow standard peptide reconstitution protocols using
-          bacteriostatic water, calculating concentration based on the desired experimental
-          parameters — see our full{' '}
+          GLP-3 (Rt) is supplied as a lyophilized (freeze-dried) powder requiring reconstitution
+          prior to laboratory use. Researchers should follow standard peptide reconstitution
+          protocols using bacteriostatic water, calculating concentration based on the desired
+          experimental parameters — see our full{' '}
           <Link
             href="/journal/how-long-do-peptides-last-after-reconstitution"
             className="text-blue-600 underline hover:text-blue-800"
           >
             Peptide Reconstitution and Storage Guide
           </Link>{' '}
-          for the step-by-step protocol and volume calculations. Post-reconstitution, GLP-3 should
-          be stored under refrigeration (2–8°C) and protected from light; lyophilized material prior
-          to reconstitution should be stored frozen (−20°C) for long-term stability.
+          for the step-by-step protocol and volume calculations. Post-reconstitution, GLP-3 (Rt)
+          should be stored under refrigeration (2–8°C) and protected from light; lyophilized
+          material prior to reconstitution should be stored frozen (−20°C) for long-term
+          stability.
         </p>
 
         <h2 className="mb-6 mt-16 font-serif text-editorial-md text-ink">
@@ -3101,7 +2809,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
         </h2>
 
         <div className="space-y-6">
-          {GLP3_FAQS.map((faq, idx) => (
+          {GLP_3_RT_FAQS.map((faq, idx) => (
             <div key={idx}>
               <h4 className="font-bold text-ink">{faq.question}</h4>
               <p className="text-ink-muted">{faq.answer}</p>
@@ -3462,10 +3170,10 @@ export const JOURNAL_POSTS: JournalPost[] = [
           multi-receptor pharmacology. For researchers tracking this category, our companion guide
           on{' '}
           <Link
-            href="/journal/glp-3-peptide-triple-agonist-research-guide"
+            href="/journal/glp-3-rt-peptide-triple-agonist-research-guide"
             className="text-blue-600 underline hover:text-blue-800"
           >
-            GLP-3: Triple Receptor Agonism and What Researchers Need to Know
+            GLP-3 (Rt) Peptide: Complete Research Guide to the Triple Agonist
           </Link>{' '}
           covers how this next generation of research compounds builds on the same structural
           principles — albumin-binding fatty acid modifications and Aib-substituted backbones — that
@@ -4131,7 +3839,6 @@ export const JOURNAL_POSTS_FAQS: Record<string, { question: string; answer: stri
   'tesamorelin-vs-retatrutide-visceral-fat-research': TESAMORELIN_GLP_3_RT_FAQS,
   'cjc-1295-ipamorelin-muscle-recovery-research': CJC_IPAMORELIN_FAQS,
   'glp-3-rt-peptide-triple-agonist-research-guide': GLP_3_RT_FAQS,
-  'glp-3-peptide-triple-agonist-research-guide': GLP3_FAQS,
   'semaglutide-vs-tirzepatide-vs-glp-3-comparison': SEMA_TIRZ_RETA_FAQS,
   'bpc-157-research-status-2026': BPC_2026_FAQS,
   'ghk-cu-ahk-cu-research-2026': GHK_AHK_2026_FAQS,

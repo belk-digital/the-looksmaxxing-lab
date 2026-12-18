@@ -22,11 +22,6 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       title: 'BPC-157 Research Status 2026',
       subtitle: 'Current preclinical research landscape and study context for BPC-157',
     },
-    {
-      slug: 'bpc-157-compounding-status-2026',
-      title: 'BPC-157 Compounding Status 2026',
-      subtitle: 'PCAC vote, HHS interim policy, and what it means for the research context',
-    },
   ],
   'tb-500': [
     {
@@ -42,8 +37,8 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       subtitle: 'Fibroblast activation, collagen synthesis, and clinical implications',
     },
     {
-      slug: 'ghk-cu-ahk-cu-regulatory-update-2026',
-      title: 'GHK-Cu and AHK-Cu Regulatory Update 2026',
+      slug: 'ghk-cu-ahk-cu-research-2026',
+      title: 'GHK-Cu and AHK-Cu Research: FDA April 2026 Regulatory Update',
       subtitle: 'Category removal, pending PCAC review, and research context',
     },
   ],
@@ -519,8 +514,8 @@ export const PRODUCT_JOURNAL_MAP: Record<string, JournalLinkEntry[]> = {
       subtitle: 'Copper-peptide pharmacokinetics and tripeptide/tetrapeptide structural comparison',
     },
     {
-      slug: 'ghk-cu-ahk-cu-regulatory-update-2026',
-      title: 'GHK-Cu and AHK-Cu Regulatory Update 2026',
+      slug: 'ghk-cu-ahk-cu-research-2026',
+      title: 'GHK-Cu and AHK-Cu Research: FDA April 2026 Regulatory Update',
       subtitle: 'Category removal, pending PCAC review, and research context',
     },
   ],

@@ -18,6 +18,7 @@ const REDIRECTED_JOURNAL_SLUGS = new Set([
   'bpc-157-tb-500-synergy',
   'mots-c-peptide-mitochondrial-exercise-mimetic-research',
   'nad-plus-peptide-mitochondrial-sirtuin-research-guide',
+  'glp-3-peptide-triple-agonist-research-guide',
 ])
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

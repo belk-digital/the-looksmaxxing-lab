@@ -198,6 +198,18 @@ const nextConfig: NextConfig = {
         destination: '/products/klow-blend',
         permanent: true,
       },
+      // 15. BPC-157 compounding-status article merged into the research-status
+      // article (same facts, condensed) to resolve cannibalization. Found Dec 2026.
+      {
+        source: '/journal/bpc-157-compounding-status-2026',
+        destination: '/journal/bpc-157-research-status-2026',
+        permanent: true,
+      },
+      {
+        source: '/journal/ghk-cu-ahk-cu-regulatory-update-2026',
+        destination: '/journal/ghk-cu-ahk-cu-research-2026',
+        permanent: true,
+      },
     ]
   },
   turbopack: {
