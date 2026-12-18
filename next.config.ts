@@ -186,6 +186,11 @@ const nextConfig: NextConfig = {
         destination: '/journal/nad-vs-nmn-vs-nr-research-comparison',
         permanent: true,
       },
+      {
+        source: '/journal/glp-3-peptide-triple-agonist-research-guide',
+        destination: '/journal/glp-3-rt-peptide-triple-agonist-research-guide',
+        permanent: true,
+      },
       // 14. KLOW old slug — orphaned page (not in sitemap, not linked from shop grid),
       // superseded by the KLOW Blend product page. Found via GSC indexing audit, Dec 2026.
       {
